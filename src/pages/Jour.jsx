@@ -1,0 +1,110 @@
+import { useState } from 'react';
+import { JOURS_PROGRAMME } from '../data/programme.js';
+import { dateLongue } from '../lib/dates.js';
+import { basculerFait, ecrireReponse, useCarnet } from '../lib/carnet.js';
+
+const rempli = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** One numbered step: the circle fills in once the step has been done. */
+function Etape({ numero, fait, titre, children }) {
+  return (
+    <section className="etape" aria-labelledby={`etape-${numero}`}>
+      <span className={fait ? 'etape-num fait' : 'etape-num'} aria-hidden="true">{numero}</span>
+      <div className="etape-corps">
+        <h2 id={`etape-${numero}`} className="etape-titre">
+          {titre}{fait && <span className="visuellement-cache"> (fait)</span>}
+        </h2>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Champ({ id, label, valeur, onChange, placeholder = 'Écris ici, rien n\'est obligatoire' }) {
+  return (
+    <div className="champ-bloc">
+      <label htmlFor={id} className="champ-label">{label}</label>
+      <textarea id={id} className="champ-carnet" rows={2} value={valeur || ''} placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+export default function Jour({ numero }) {
+  const carnet = useCarnet();
+  const [modifie, setModifie] = useState(false);
+  const jour = JOURS_PROGRAMME[numero - 1];
+  const reponses = carnet.reponses[numero] || {};
+  const termine = carnet.faits.includes(numero);
+
+  const ecrire = (cle, valeur) => {
+    ecrireReponse(numero, cle, valeur);
+    setModifie(true);
+  };
+  const comprendre = jour.questions.filter((q) => q.etape === 'comprendre');
+  const examiner = jour.questions.filter((q) => q.etape === 'examiner');
+
+  return (
+    <article className="fiche">
+      <div className="fiche-haut">
+        <a href="#/programme" className="retour" aria-label="Retour au programme">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </a>
+        <span className="fiche-numero">Day {String(numero).padStart(2, '0')} / 31</span>
+        <span className={carnet.enregistre ? 'sauvegarde' : 'sauvegarde erreur'} role="status">
+          {!carnet.enregistre ? 'Impossible d\'enregistrer sur ce téléphone' : modifie ? 'Enregistré ✓' : ''}
+        </span>
+      </div>
+
+      <p className="discret fiche-date">{dateLongue(jour.date)} · {jour.pilier.name}</p>
+      <h1 className="titre-fiche">{jour.titre}</h1>
+
+      <div className="etapes">
+        <Etape numero={1} titre="Lire" fait={reponses.lu === true}>
+          <p className="etape-texte">{jour.passage}</p>
+          <label className="case-lu">
+            <input type="checkbox" checked={reponses.lu === true} onChange={(e) => ecrire('lu', e.target.checked)} />
+            J'ai lu le passage
+          </label>
+        </Etape>
+
+        <Etape numero={2} titre="Comprendre" fait={comprendre.some((q) => rempli(reponses[q.id]))}>
+          {comprendre.map((q) => (
+            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} />
+          ))}
+        </Etape>
+
+        <Etape numero={3} titre="M'examiner" fait={examiner.some((q) => rempli(reponses[q.id]))}>
+          {examiner.map((q) => (
+            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} />
+          ))}
+        </Etape>
+
+        <Etape numero={4} titre="Agir aujourd'hui" fait={rempli(reponses.action)}>
+          <Champ id={`q-${numero}-action`} label={jour.action} valeur={reponses.action}
+            onChange={(v) => ecrire('action', v)} placeholder="Mon action concrète" />
+        </Etape>
+
+        <Etape numero={5} titre="Prier · ce soir, faire le point" fait={rempli(reponses.soir)}>
+          <p className="etape-texte">{jour.priere}</p>
+          <Champ id={`q-${numero}-soir`} label={jour.soir} valeur={reponses.soir} onChange={(v) => ecrire('soir', v)} />
+        </Etape>
+      </div>
+
+      <div className="fiche-bas">
+        {numero > 1
+          ? <a href={`#/jour/${numero - 1}`} className="fleche" aria-label={`Jour ${numero - 1}`}>←</a>
+          : <span className="fleche vide" aria-hidden="true" />}
+        <button type="button" className={termine ? 'bouton-principal termine' : 'bouton-principal'}
+          aria-pressed={termine} onClick={() => basculerFait(numero)}>
+          {termine ? 'Journée terminée ✓' : 'Terminer ma journée'}
+        </button>
+        {numero < 31
+          ? <a href={`#/jour/${numero + 1}`} className="fleche" aria-label={`Jour ${numero + 1}`}>→</a>
+          : <span className="fleche vide" aria-hidden="true" />}
+      </div>
+      {termine && <p className="discret centre">Tu peux revenir modifier tes réponses quand tu veux. Touche le bouton pour rouvrir la journée.</p>}
+    </article>
+  );
+}
