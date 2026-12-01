@@ -45,7 +45,7 @@ describe('day sheet', () => {
     render(<Jour numero={2} />);
     await userEvent.type(screen.getByLabelText('Que retiens-tu de ce passage ?'), 'Donner en secret');
     await userEvent.click(screen.getByRole('checkbox', { name: 'J\'ai lu le passage' }));
-    expect(screen.getByRole('status')).toHaveTextContent('Enregistré ✓');
+    expect(screen.getByRole('status')).toHaveTextContent('Enregistré sur ce téléphone ✓');
     const stocke = JSON.parse(localStorage.getItem('kwg-carnet-v1'));
     expect(stocke.reponses['2']).toEqual({ comprendre: 'Donner en secret', lu: true });
 

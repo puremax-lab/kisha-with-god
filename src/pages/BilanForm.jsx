@@ -3,6 +3,7 @@ import { BILANS, QUESTIONS_INITIAL, questionsDuBilan } from '../data/bilans.js';
 import { JOURS_PROGRAMME } from '../data/programme.js';
 import { dateLongue } from '../lib/dates.js';
 import { ecrireBilan, useCarnet } from '../lib/carnet.js';
+import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
 
 function Question({ id, label, valeur, onChange, avant }) {
   return (
@@ -45,9 +46,7 @@ export default function BilanForm({ id }) {
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </a>
         <span className="fiche-numero">{bilan.jour ? dateLongue(JOURS_PROGRAMME[bilan.jour - 1].date) : 'Avant de commencer'}</span>
-        <span className={carnet.enregistre ? 'sauvegarde' : 'sauvegarde erreur'} role="status">
-          {!carnet.enregistre ? 'Impossible d\'enregistrer sur ce téléphone' : modifie ? 'Enregistré ✓' : ''}
-        </span>
+        <EtatSauvegarde modifie={modifie} />
       </div>
       <h1 className="titre-fiche">{bilan.titre}</h1>
 

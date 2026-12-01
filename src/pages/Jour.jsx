@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { JOURS_PROGRAMME } from '../data/programme.js';
 import { dateLongue } from '../lib/dates.js';
 import { basculerFait, ecrireReponse, useCarnet } from '../lib/carnet.js';
+import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -52,9 +53,7 @@ export default function Jour({ numero }) {
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </a>
         <span className="fiche-numero">Day {String(numero).padStart(2, '0')} / 31</span>
-        <span className={carnet.enregistre ? 'sauvegarde' : 'sauvegarde erreur'} role="status">
-          {!carnet.enregistre ? 'Impossible d\'enregistrer sur ce téléphone' : modifie ? 'Enregistré ✓' : ''}
-        </span>
+        <EtatSauvegarde modifie={modifie} />
       </div>
 
       <p className="discret fiche-date">{dateLongue(jour.date)} · {jour.pilier.name}</p>

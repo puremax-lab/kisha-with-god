@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CATEGORIES, PISTES } from './Journal.jsx';
 import { dateISO } from '../lib/dates.js';
 import { enregistrerEntree, nouvelId, supprimerEntree, useCarnet } from '../lib/carnet.js';
+import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
 
 /** Write a new journal page, or edit one (id given). Saved as it is typed. */
 export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
@@ -46,9 +47,7 @@ export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </a>
         <span className="fiche-numero">{existante ? 'Ma page' : 'Nouvelle page'}</span>
-        <span className={carnet.enregistre ? 'sauvegarde' : 'sauvegarde erreur'} role="status">
-          {!carnet.enregistre ? 'Impossible d\'enregistrer sur ce téléphone' : modifie ? 'Enregistré ✓' : ''}
-        </span>
+        <EtatSauvegarde modifie={modifie} />
       </div>
 
       <div className="formulaire">

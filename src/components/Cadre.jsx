@@ -31,6 +31,7 @@ export default function Cadre({ route, children }) {
           <Icone nom="instagram" taille={16} />
           Kisha with God
         </a>
+        <a href="#/confidentialite">Confidentialité</a>
       </footer>
 
       <nav className="barre" aria-label="Navigation principale">

@@ -99,6 +99,7 @@ a:hover { color: var(--caramel-fonce); }
   font-weight: 700; font-size: 15px; text-decoration: none;
 }
 .bouton-principal:hover { color: var(--creme); background: #4A3529; }
+button.bouton-principal { width: 100%; border: none; cursor: pointer; font-family: var(--texte); }
 
 .bientot { padding-top: 6px; }
 
@@ -206,6 +207,11 @@ a:hover { color: var(--caramel-fonce); }
 
 /* ---- Journal ---- */
 .pistes { list-style: none; margin: 0 -22px 14px; padding: 0 22px 4px; display: flex; gap: 8px; overflow-x: auto; }
+/* Wide screens (mouse, no swipe): two columns instead of a horizontal scroll. */
+@media (min-width: 540px) {
+  .pistes { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; margin: 0 0 14px; padding: 0; }
+  .pistes .piste { width: auto; }
+}
 .piste {
   display: block; width: 190px; height: 100%; padding: 10px 12px; border-radius: 14px;
   background: var(--sable); text-decoration: none;
@@ -282,6 +288,26 @@ a:hover { color: var(--caramel-fonce); }
 .question-bilan { margin-top: 14px; }
 .avant { margin: 4px 0; padding: 8px 10px; border-radius: 10px; background: var(--sable); font: italic 500 16px/1.3 var(--titre); }
 .avant span { display: block; font: 700 11px var(--texte); font-style: normal; color: var(--caramel-fonce); }
+
+/* ---- Account (step 4) ---- */
+.etat-sauvegarde { display: flex; align-items: center; gap: 8px; }
+.bouton-enregistrer {
+  min-height: 36px; padding: 0 12px; border-radius: 18px;
+  border: 1px solid var(--espresso); background: transparent;
+  font: 700 12.5px var(--texte); color: var(--espresso); cursor: pointer;
+}
+.bouton-enregistrer:disabled { opacity: 0.5; cursor: default; }
+.bouton-principal:disabled { opacity: 0.55; cursor: default; }
+.message { margin: 10px 0 0; font-size: 14px; color: #2F6B3F; }
+.message.erreur { color: #9B2C1C; }
+.accord { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; cursor: pointer; }
+.accord input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--caramel); }
+.statut-synchro { margin: 8px 0 0; font-size: 14px; }
+.pied { display: flex; flex-direction: column; align-items: center; }
+.texte-long h2 { margin: 18px 0 4px; font: 600 22px var(--titre); }
+.texte-long p, .texte-long li { font-size: 14.5px; }
+.texte-long ul { padding-left: 20px; }
+.avertissement { padding: 8px 12px; border-radius: 10px; background: var(--sable); font-size: 13px; font-weight: 700; color: var(--caramel-fonce); }
 
 /* ---- Footer and tab bar ---- */
 .pied { padding: 18px 22px 8px; text-align: center; }

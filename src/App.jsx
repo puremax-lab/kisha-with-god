@@ -2,6 +2,8 @@ import Cadre from './components/Cadre.jsx';
 import Accueil from './pages/Accueil.jsx';
 import Bientot from './pages/Bientot.jsx';
 import Bilan from './pages/Bilan.jsx';
+import Confidentialite from './pages/Confidentialite.jsx';
+import Profil from './pages/Profil.jsx';
 import BilanForm from './pages/BilanForm.jsx';
 import EntreeJournal from './pages/EntreeJournal.jsx';
 import Habitudes from './pages/Habitudes.jsx';
@@ -40,6 +42,10 @@ function choisirPage(route, carnet) {
       return ['habitudes', <Habitudes />];
     case 'bilan':
       return ['bilan', sousPage ? <BilanForm key={sousPage} id={sousPage} /> : <Bilan />];
+    case 'profil':
+      return [null, <Profil />];
+    case 'confidentialite':
+      return [null, <Confidentialite />];
     default:
   }
   return [null, <Bientot titre="Page introuvable" />];
