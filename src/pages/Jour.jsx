@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import Passage from '../components/Passage.jsx';
 import { useJours } from '../lib/contenu.js';
 import { dateLongue } from '../lib/dates.js';
 import { basculerFait, ecrireReponse, useCarnet } from '../lib/carnet.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
 import InvitationCompte from '../components/InvitationCompte.jsx';
 import { useAcces } from '../lib/acces.js';
+import { JEUNE, PROGRAMME } from '../data/programme.js';
+import { typo } from '../lib/typo.js';
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -25,10 +28,10 @@ function Etape({ numero, fait, titre, children }) {
 
 function Champ({ id, label, valeur, onChange, lecture, placeholder = 'Écris ici, rien n\'est obligatoire' }) {
   // Without a space, the question is shown to think about, with nowhere to type.
-  if (lecture) return <p className="question-lecture">{label}</p>;
+  if (lecture) return <p className="question-lecture">{typo(label)}</p>;
   return (
     <div className="champ-bloc">
-      <label htmlFor={id} className="champ-label">{label}</label>
+      <label htmlFor={id} className="champ-label">{typo(label)}</label>
       <textarea id={id} className="champ-carnet" rows={2} value={valeur || ''} placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)} />
     </div>
@@ -73,15 +76,23 @@ export default function Jour({ numero, apercu = null }) {
       )}
 
       <p className="discret fiche-date">{dateLongue(jour.date)} · {jour.pilier.name}</p>
-      <h1 className="titre-fiche">{jour.titre}</h1>
+      <h1 className="titre-fiche">{typo(jour.titre)}</h1>
       {acces === 'invite' && !apercu && (
         <InvitationCompte compacte retour={`jour/${numero}`} titre="Envie d'écrire tes réponses ?"
           texte="Crée ton espace : c'est gratuit, et personne d'autre ne peut lire ce que tu écris." />
       )}
 
+      {jour.jeune && (
+        <aside className="temps-a-part" aria-label={JEUNE.titre}>
+          <p className="temps-a-part-titre">{JEUNE.titre}</p>
+          <p>{typo(JEUNE.texte)}</p>
+        </aside>
+      )}
+
       <div className="etapes">
         <Etape numero={1} titre="Lire" fait={reponses.lu === true}>
-          <p className="etape-texte">{jour.passage}</p>
+          <p className="etape-texte"><Passage texte={jour.passage} /></p>
+          <p className="discret version-bible">Bible {PROGRAMME.bible}</p>
           {!lecture && (
             <label className="case-lu">
               <input type="checkbox" checked={reponses.lu === true} onChange={(e) => ecrire('lu', e.target.checked)} />
@@ -102,14 +113,14 @@ export default function Jour({ numero, apercu = null }) {
           ))}
         </Etape>
 
-        <Etape numero={4} titre="Agir aujourd'hui" fait={rempli(reponses.action)}>
-          <Champ id={`q-${numero}-action`} label={jour.action} valeur={reponses.action}
+        <Etape numero={4} titre="Mettre en pratique" fait={rempli(reponses.action)}>
+          <Champ id={`q-${numero}-action`} label={typo(jour.action)} valeur={reponses.action}
             onChange={(v) => ecrire('action', v)} lecture={lecture} placeholder="Mon action concrète" />
         </Etape>
 
-        <Etape numero={5} titre="Prier · ce soir, faire le point" fait={rempli(reponses.soir)}>
-          <p className="etape-texte">{jour.priere}</p>
-          <Champ id={`q-${numero}-soir`} label={jour.soir} valeur={reponses.soir} onChange={(v) => ecrire('soir', v)} lecture={lecture} />
+        <Etape numero={5} titre="Prier et écrire" fait={rempli(reponses.soir)}>
+          <p className="etape-texte">{typo(jour.priere)}</p>
+          <Champ id={`q-${numero}-soir`} label={typo(jour.soir)} valeur={reponses.soir} onChange={(v) => ecrire('soir', v)} lecture={lecture} />
         </Etape>
       </div>
 

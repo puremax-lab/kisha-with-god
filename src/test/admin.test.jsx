@@ -74,7 +74,7 @@ describe('content shown to participants', () => {
     render(<Programme aujourdhui={new Date(2026, 11, 2)} />);
     expect(screen.getByRole('link', { name: /Titre de Kisha 2/ })).toBeInTheDocument();
     expect(screen.queryByText('Titre de Kisha 3')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Redécouvrir la Parole/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Comprendre la Parole pour la vivre/ })).toBeInTheDocument();
   });
 
   it('keeps the published days for offline use', async () => {
@@ -106,7 +106,7 @@ describe('admin access', () => {
     expect(screen.getByText('publiés').previousSibling).toHaveTextContent('1');
     expect(screen.getByText('brouillons').previousSibling).toHaveTextContent('1');
     expect(screen.getByText('à écrire').previousSibling).toHaveTextContent('29');
-    expect(within(liste).getByRole('link', { name: /Départ : Redécouvrir la Parole/ })).toHaveTextContent('À écrire');
+    expect(within(liste).getByRole('link', { name: /Départ : Comprendre la Parole pour la vivre/ })).toHaveTextContent('À écrire');
   });
 
   it('shows the admin link in the profile only to the admin', async () => {
@@ -122,12 +122,12 @@ describe('writing a day', () => {
     await connecter(client);
     render(<AdminJour numero={3} />);
     const titre = await screen.findByLabelText('Titre du jour');
-    expect(titre).toHaveValue('Redécouvrir la Parole');
+    expect(titre).toHaveValue('Comprendre la Parole pour la vivre');
 
     await userEvent.clear(titre);
     await userEvent.type(titre, 'La Parole vivante');
     await userEvent.click(screen.getByRole('button', { name: '+ Ajouter une question' }));
-    await userEvent.type(screen.getByLabelText('Question 3'), 'Quel verset me parle ?');
+    await userEvent.type(screen.getByLabelText('Question 4'), 'Quel verset me parle ?');
     expect(screen.getByRole('status')).toHaveTextContent('Modifications non enregistrées');
 
     await userEvent.click(screen.getByRole('button', { name: 'Publier le jour 3' }));
@@ -135,7 +135,10 @@ describe('writing a day', () => {
     const enregistre = client.lignes.get(3);
     expect(enregistre).toMatchObject({ titre: 'La Parole vivante', publie: true, programme: 'decembre-2026' });
     expect(enregistre.questions.map((q) => q.texte)).toEqual([
-      'Que retiens-tu de ce passage ?', 'Qu\'est-ce que ce passage dit de ta vie aujourd\'hui ?', 'Quel verset me parle ?',
+      'Quelle question amène Jésus à raconter cette parabole ?',
+      'Que nous apprend sa réponse sur la manière d\'être le prochain de quelqu\'un ?',
+      'Est-ce que je prends vraiment le temps de comprendre ce que je lis dans la Bible ?',
+      'Quel verset me parle ?',
     ]);
     expect(screen.getByRole('button', { name: 'Retirer du site' })).toBeInTheDocument();
 
@@ -161,9 +164,9 @@ describe('writing a day', () => {
     render(<AdminJour numero={5} />);
     await screen.findByLabelText('Titre du jour');
     await userEvent.click(screen.getByRole('button', { name: 'Descendre la question 1' }));
-    expect(screen.getByLabelText('Question 1')).toHaveValue('Qu\'est-ce que ce passage dit de ta vie aujourd\'hui ?');
-    await userEvent.click(screen.getByRole('button', { name: 'Retirer la question 2' }));
-    expect(screen.queryByLabelText('Question 2')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Question 1')).toHaveValue('Que conseille Jean aux personnes qui l\'interrogent ?');
+    await userEvent.click(screen.getByRole('button', { name: 'Retirer la question 3' }));
+    expect(screen.queryByLabelText('Question 3')).not.toBeInTheDocument();
 
     await userEvent.clear(screen.getByLabelText('Titre du jour'));
     await userEvent.click(screen.getByRole('button', { name: 'Publier le jour 5' }));
@@ -177,8 +180,8 @@ describe('writing a day', () => {
     await screen.findByLabelText('Titre du jour');
     await userEvent.click(screen.getByRole('button', { name: 'Aperçu' }));
     const apercu = screen.getByRole('region', { name: 'Aperçu du jour 2' });
-    expect(within(apercu).getByRole('heading', { level: 1, name: 'Servir dans le secret' })).toBeInTheDocument();
-    await userEvent.type(within(apercu).getByLabelText('Que retiens-tu de ce passage ?'), 'x');
+    expect(within(apercu).getByRole('heading', { level: 1, name: 'Servir avec humilité' })).toBeInTheDocument();
+    await userEvent.type(within(apercu).getByLabelText('Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?'), 'x');
     expect(JSON.parse(localStorage.getItem('kwg-carnet-v1') || '{}').reponses?.['2']).toBeUndefined();
   });
 });

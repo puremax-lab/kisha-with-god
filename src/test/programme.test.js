@@ -13,10 +13,18 @@ describe('programme', () => {
     // 1 December 2026 is a Tuesday: Love Like Jesus.
     expect(JOURS_PROGRAMME[0].pilier.name).toBe('Love Like Jesus');
     expect(JOURS_PROGRAMME[1].pilier.name).toBe('A Heart to Serve');
-    // 6 December is a Sunday: Grateful Heart, with the weekly review.
-    expect(JOURS_PROGRAMME[5].pilier.name).toBe('Grateful Heart');
+    // 6 December is a Sunday: Knowing God's Heart, with the weekly review.
+    expect(JOURS_PROGRAMME[5].pilier.name).toBe('Knowing God\'s Heart');
     expect(JOURS_PROGRAMME[5].bilan).toBe('semaine');
     expect(JOURS_PROGRAMME[30].bilan).toBe('final');
+  });
+
+  it('marks the optional time apart on days 4, 11, 18, 25 and 31', () => {
+    expect(JOURS_PROGRAMME.filter((j) => j.jeune).map((j) => j.numero)).toEqual([4, 11, 18, 25, 31]);
+  });
+
+  it('keeps the answer keys of day 1 written before the update', () => {
+    expect(JOURS_PROGRAMME[0].questions.map((q) => q.id)).toEqual(['caracteristiques', 'comprendre2', 'difficiles']);
   });
 });
 
@@ -39,5 +47,14 @@ describe('route', () => {
     expect(lireRoute('#/')).toBe('accueil');
     expect(lireRoute('#/programme')).toBe('programme');
     expect(lireRoute('#/jour/3')).toBe('jour/3');
+  });
+});
+
+describe('French typography', () => {
+  it('keeps question marks and quotes with their word', async () => {
+    const { typo } = await import('../lib/typo.js');
+    expect(typo('Que retiens-tu de ce passage ?')).toBe('Que retiens-tu de ce passage ?');
+    expect(typo('« Amen »')).toBe('« Amen »');
+    expect(typo('Déjà ?')).toBe('Déjà ?');
   });
 });

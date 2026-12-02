@@ -44,7 +44,7 @@ export default function Cadre({ route, children }) {
           <Icone nom="instagram" taille={16} />
           Kisha with God
         </a>
-        <a href={GUIDE_PDF} download>Guide (PDF)</a>
+        <a href={GUIDE_PDF} target="_blank" rel="noopener">Guide (PDF)</a>
         <a href="#/confidentialite">Confidentialité</a>
       </footer>
 

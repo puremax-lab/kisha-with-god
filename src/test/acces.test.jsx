@@ -41,8 +41,8 @@ beforeEach(() => {
 describe('a visitor without a space', () => {
   it('reads the day sheet, with nowhere to type, and is invited to create a space', async () => {
     await ouvrir('#/jour/2');
-    expect(screen.getByRole('heading', { level: 1, name: 'Servir dans le secret' })).toBeInTheDocument();
-    expect(screen.getByText('Que retiens-tu de ce passage ?')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Servir avec humilité' })).toBeInTheDocument();
+    expect(screen.getByText('Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?')).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Terminer ma journée' })).not.toBeInTheDocument();
@@ -87,7 +87,7 @@ describe('a visitor without a space', () => {
 describe('a participant with a space', () => {
   it('writes in the day sheet', async () => {
     await ouvrir('#/jour/2', { user: { id: 'u1', email: 'p@example.com' } });
-    expect(screen.getByLabelText('Que retiens-tu de ce passage ?')).toBeInTheDocument();
+    expect(screen.getByLabelText('Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Terminer ma journée' })).toBeInTheDocument();
   });
 });

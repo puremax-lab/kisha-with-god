@@ -1,19 +1,20 @@
-// Starter content for the December 2026 programme, taken from the
-// provisional annex of Kisha's brief. Kisha will rewrite and complete each
-// day from her admin space (step 5); until then the site reads this file.
+// Content of the December 2026 programme, from Kisha's updated document
+// "Alpha to Omega – First. Last. Always.". Kisha can still rewrite any day
+// from her admin space: a published row replaces the starter content below.
 
 export const PROGRAMME = {
   // Full name of the concept: "Α to Ω — 31 days of transformation with God".
   nom: 'Α to Ω',
   title: '31 days of transformation with God',
   verse: 'Romains 12:2',
+  bible: 'Segond 21',
   year: 2026,
   month: 11, // December (JavaScript months start at 0)
 };
 
 // One pillar per weekday. Index = Date.getDay() (0 = Sunday).
 export const PILIERS = [
-  { name: 'Grateful Heart', fr: 'cultiver la reconnaissance' },
+  { name: "Knowing God's Heart", fr: 'connaître le cœur de Dieu' },
   { name: 'Renew Your Mind', fr: 'renouveler ses pensées' },
   { name: 'Love Like Jesus', fr: 'aimer concrètement' },
   { name: 'A Heart to Serve', fr: 'servir' },
@@ -26,64 +27,220 @@ export const PILIERS = [
 export const JOURS_BILAN = [6, 13, 20, 27];
 export const JOUR_BILAN_FINAL = 31;
 
-const JOURS = [
-  ['Examiner son cœur', '1 Corinthiens 13:4-7', 'Identifier trois comportements et choisir une action différente.'],
-  ['Servir dans le secret', 'Matthieu 6:1-4', 'Rendre un service discret ; noter son intention.'],
-  ['Redécouvrir la Parole', '2 Timothée 3:16-17', 'Lire un passage, relever contexte, message et application.'],
-  ['Prier autrement', 'Psaume 100', 'Consacrer 30 minutes à la louange sans demande personnelle.'],
-  ['Être une bénédiction', 'Hébreux 13:16', 'Poser un acte de générosité, même gratuit.'],
-  ['Se souvenir', 'Psaume 103:2', 'Écrire dix sujets de gratitude de cette année.'],
-  ['Renouveler ses pensées', 'Romains 12:2', 'Écrire trois pensées récurrentes et les confronter à des versets.'],
-  ['Aimer au-delà des préférences', 'Matthieu 5:44', 'Prier pour une personne difficile à apprécier ; choisir une attitude respectueuse.'],
-  ['Examiner ses motivations', 'Colossiens 3:23', 'Lister ses services et leurs motivations ; en réaliser un sans rechercher de reconnaissance.'],
-  ['Comprendre avant d\'appliquer', 'Actes 17:11', 'Étudier le contexte d\'un verset souvent entendu.'],
-  ['Oser parler de sa foi', 'Romains 1:16', 'Partager un encouragement biblique avec une personne réceptive.'],
-  ['Apprendre à écouter', 'Jacques 1:19', 'Écouter quelqu\'un sans interrompre ni regarder son téléphone.'],
-  ['Reconnaître les petites choses', '1 Thessaloniciens 5:18', 'Noter cinq moments de gratitude de la semaine.'],
-  ['Nourrir son intelligence', 'Proverbes 18:15', 'Étudier un sujet de foi mal connu ; résumer trois découvertes.'],
-  ['Choisir le pardon', 'Éphésiens 4:31-32', 'Écrire une blessure et une étape possible vers le pardon, sans obligation de renouer.'],
-  ['Mettre ses dons au service', '1 Pierre 4:10', 'Utiliser un talent pour aider quelqu\'un.'],
-  ['Garder la Parole', 'Psaume 119:11', 'Mémoriser un verset et le réciter à trois moments.'],
-  ['Renoncer à une distraction', 'Hébreux 12:1-2', 'Remplacer un créneau de distraction par un temps avec Dieu.'],
-  ['Aimer par ses actions', '1 Jean 3:18', 'Inclure ou valoriser une personne dans une rencontre.'],
-  ['Remercier dans les difficultés', 'Habacuc 3:17-18', 'Écrire un sujet de gratitude sans nier la difficulté vécue.'],
-  ['Discerner ses influences', 'Philippiens 4:8', 'Examiner ses contenus habituels et modifier une habitude de consommation.'],
-  ['Grandir dans l\'humilité', 'Philippiens 2:3-4', 'Reconnaître un tort et présenter des excuses si c\'est approprié et sûr.'],
-  ['Servir sans retour', 'Marc 10:45', 'Accomplir une tâche qui soulage quelqu\'un.'],
-  ['Redécouvrir la naissance de Jésus', 'Luc 2:1-20', 'Lire le récit et relever trois enseignements sur Jésus.'],
-  ['Faire de la place à Jésus', 'Luc 9:23', 'Réserver un moment de consécration et écrire un engagement.'],
-  ['Encourager intentionnellement', '1 Thessaloniciens 5:11', 'Envoyer trois messages d\'encouragement personnalisés.'],
-  ['Se souvenir de sa fidélité', 'Lamentations 3:22-23', 'Écrire un témoignage personnel de l\'année.'],
-  ['Repenser ses priorités', 'Matthieu 6:33', 'Lister ses objectifs 2027 et réordonner trois priorités.'],
-  ['Examiner les fruits', 'Galates 5:22-23', 'Identifier un fruit à cultiver et une action associée.'],
-  ['Se rendre disponible', 'Ésaïe 6:8', 'Lister ses talents et choisir un engagement de service réaliste.'],
-  ['Consacrer la nouvelle année', 'Romains 12:1', 'Comparer ses bilans, choisir trois habitudes et écrire une prière.'],
-];
-
-// Same questions for every day until Kisha writes her own in the admin space.
-const QUESTIONS_PAR_DEFAUT = [
-  { id: 'comprendre', etape: 'comprendre', texte: 'Que retiens-tu de ce passage ?' },
-  { id: 'examiner', etape: 'examiner', texte: 'Qu\'est-ce que ce passage dit de ta vie aujourd\'hui ?' },
-];
-const PRIERE_PAR_DEFAUT = 'Confie à Dieu ce que tu as découvert aujourd\'hui, et demande-lui de t\'aider à le vivre.';
-const SOIR = 'Ai-je agi différemment ? Qu\'est-ce qui a été difficile ? Qu\'ai-je appris ?';
-
-// Day 1 is the complete example given in the brief (page 5).
-const JOUR_1 = {
-  questions: [
-    { id: 'caracteristiques', etape: 'comprendre', texte: 'Relève les caractéristiques de l\'amour dans ces passages.' },
-    { id: 'difficiles', etape: 'examiner', texte: 'Lesquelles sont difficiles à manifester pour toi, et dans quelles relations ?' },
-    { id: 'actuel', etape: 'examiner', texte: 'Mon comportement actuel :' },
-    { id: 'parole', etape: 'examiner', texte: 'Ce que la Parole enseigne :' },
-    { id: 'autrement', etape: 'examiner', texte: 'Ce que je peux faire autrement :' },
-  ],
-  passage: '1 Corinthiens 13:4-7 ; Galates 5:22-23',
-  action: 'Choisis une action à pratiquer aujourd\'hui, dans une de ces relations.',
-  priere: 'Prie à ce sujet : demande à Dieu de t\'apprendre à aimer comme lui.',
+// Optional time apart (a distraction set aside, fasting only if health allows).
+export const JOURS_JEUNE = [4, 11, 18, 25, 31];
+export const JEUNE = {
+  titre: 'Un temps à part, facultatif',
+  texte: 'Si tu le souhaites, mets une distraction de côté pour prier et méditer. Le jeûne alimentaire reste facultatif, uniquement si ta santé le permet.',
 };
 
+const LIBREMENT = 'Tu peux aussi écrire librement.';
+
+// [title, passage, understand questions, examine questions, action, prayer, journal question]
+const JOURS = [
+  ['Aimer par nos actes', '1 Corinthiens 13:4-7 ; 1 Jean 3:16-18',
+    ["Comment reconnaît-on l'amour dans ces passages ?", "Pourquoi Jean nous invite-t-il à aimer autrement qu'en paroles ?"],
+    ["Avec qui ai-je du mal à faire preuve de patience ou d'attention ?"],
+    "Note trois attitudes que tu aimerais changer. Aujourd'hui, choisis une conversation où tu prendras le temps d'écouter l'autre sans l'interrompre.",
+    "Seigneur, apprends-moi à aimer les autres comme tu m'aimes, dans mes paroles et dans mes actes.",
+    "Qu'ai-je fait différemment aujourd'hui ? Qu'est-ce qui reste difficile ?"],
+  ['Servir avec humilité', 'Jean 13:1-17 ; Matthieu 6:1-4',
+    ['Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?', 'Que nous enseignent ces deux passages sur la manière de servir les autres ?'],
+    ["Est-ce que je sers les autres par amour ou parce que j'attends quelque chose en retour ?", 'Suis-je capable de servir même lorsque personne ne le remarque ?'],
+    "Aujourd'hui, prends l'initiative de rendre service à quelqu'un, sans attendre de reconnaissance en retour.",
+    "Seigneur, apprends-moi à servir les autres avec amour, humilité et sincérité, comme Jésus nous l'a montré.",
+    "Qu'est-ce que cette journée m'a appris sur ma manière de servir les autres ?"],
+  ['Comprendre la Parole pour la vivre', 'Luc 10:25-37 ; Jacques 1:22-25',
+    ['Quelle question amène Jésus à raconter cette parabole ?', "Que nous apprend sa réponse sur la manière d'être le prochain de quelqu'un ?"],
+    ['Est-ce que je prends vraiment le temps de comprendre ce que je lis dans la Bible ?'],
+    "Relis le récit. Note qui sont les personnages, ce qu'ils font et la question à laquelle Jésus répond. Résume ce que tu as compris en deux phrases, puis choisis une manière de le vivre aujourd'hui.",
+    'Seigneur, aide-moi à comprendre ta Parole et à la mettre en pratique.',
+    "Qu'ai-je découvert en prenant le temps de relire ce passage ?"],
+  ['Oser parler de Jésus', '1 Pierre 3:15-16 ; Actes 8:26-35',
+    ['Quelle attitude Pierre nous encourage-t-il à avoir lorsque nous parlons de notre foi ?', "Comment Philippe aborde-t-il l'homme qu'il rencontre ?"],
+    ["Qu'est-ce qui m'empêche parfois de parler de Jésus ?"],
+    "Prépare trois phrases pour expliquer ce que ta foi représente pour toi. Si une occasion se présente et que la personne souhaite t'écouter, partage-les. Sinon, entraîne-toi à les dire.",
+    'Seigneur, donne-moi le courage de parler de toi avec douceur et respect.',
+    'Quelle peur ai-je reconnue ? Quel petit pas pourrais-je faire ensuite ?'],
+  ['Voir les besoins autour de soi', 'Jacques 2:14-17 ; Luc 3:10-11',
+    ['Quel exemple Jacques donne-t-il pour montrer que la foi se traduit par des actes ?', "Que conseille Jean aux personnes qui l'interrogent ?"],
+    ['Y a-t-il des besoins autour de moi auxquels je ne prête pas assez attention ?'],
+    "Demande à quelqu'un comment tu pourrais l'aider aujourd'hui. Offre-lui du temps, une oreille attentive ou quelque chose dont il a besoin, selon tes moyens.",
+    "Seigneur, ouvre mes yeux aux besoins des personnes qui m'entourent.",
+    "Comment ai-je mis ma foi en pratique aujourd'hui ?"],
+  ['Dieu accueille celui qui revient', 'Luc 15:11-32 ; Psaume 103:8-14',
+    ['Comment le père accueille-t-il son fils ?', 'En quoi la réaction du frère aîné est-elle différente ?'],
+    ["Est-ce que je crois parfois que je dois mériter l'amour de Dieu ?"],
+    'Écris deux choses que tu crois au sujet de Dieu. Relis les gestes du père et le psaume, puis demande-toi si ces lectures changent ta manière de voir Dieu.',
+    'Père, aide-moi à recevoir ta miséricorde et à revenir vers toi avec confiance.',
+    "Qu'ai-je découvert sur le cœur de Dieu ?"],
+  ['Faire de la place à la Parole', 'Luc 10:38-42 ; Éphésiens 5:15-17',
+    ['Que nous apprend la rencontre de Jésus avec Marthe et Marie sur nos priorités ?', "Que dit Paul sur la manière d'utiliser notre temps ?"],
+    ['À quel moment les distractions prennent-elles le dessus dans ma journée ?'],
+    "Choisis un moment où tu pourras lire la Bible régulièrement. Prépare ta Bible à l'avance et mets de côté une distraction pendant ce temps.",
+    'Seigneur, aide-moi à te donner une vraie place dans mes journées.',
+    "Qu'est-ce qui pourrait m'empêcher de lire demain ? Comment puis-je m'y préparer ?"],
+  ['Trouver mon identité en Christ', 'Éphésiens 1:3-8 ; Galates 1:10',
+    ["Qu'est-ce que Dieu nous donne en Christ selon Éphésiens ?", 'Pourquoi Paul parle-t-il du désir de plaire aux hommes ?'],
+    ["Dans quelles situations ai-je besoin de l'approbation des autres pour me sentir bien ?"],
+    'Note deux situations où tu changes tes choix pour plaire aux autres. Imagine comment tu pourrais agir avec respect tout en restant fidèle à tes convictions.',
+    'Seigneur, aide-moi à trouver mon identité en toi plutôt que dans le regard des autres.',
+    "Quelle décision prendrais-je si je n'avais pas peur du regard des autres ?"],
+  ['Mettre ses dons au service des autres', '1 Pierre 4:10-11 ; Romains 12:4-8',
+    ['Dans quel but Dieu nous confie-t-il des dons ?', 'Pourquoi Paul compare-t-il les croyants à un corps ?'],
+    ['Quels dons ou talents pourrais-je davantage mettre au service des autres ?'],
+    "Note trois choses que tu sais faire et une manière dont chacune pourrait aider quelqu'un. Choisis une action à réaliser cette semaine et réserve-lui du temps.",
+    "Seigneur, montre-moi comment utiliser ce que tu m'as confié pour servir les autres.",
+    'Quel don aimerais-je mettre davantage au service de Dieu et des autres ?'],
+  ['Découvrir la foi de Ruth', 'Ruth 1:6-18 ; Ruth 2:1-12',
+    ["Quels choix Ruth fait-elle lorsqu'elle accompagne Naomi ?", 'Comment Booz réagit-il en découvrant son histoire ?'],
+    ['Comment est-ce que je réagis lorsque mes repères changent ?'],
+    "Relis les deux passages et note les événements dans leur ordre. Distingue ce que le texte dit de ce que tu imagines. Choisis ensuite une décision qui t'aidera à rester fidèle à Dieu aujourd'hui.",
+    "Seigneur, aide-moi à rester fidèle à toi même lorsque je ne sais pas ce qui m'attend.",
+    "Qu'est-ce que l'histoire de Ruth m'apprend sur la fidélité ?"],
+  ['Mettre une distraction de côté', 'Matthieu 6:16-18 ; Matthieu 4:1-4',
+    ['Contre quelle attitude Jésus nous met-il en garde lorsque nous jeûnons ?', 'Comment répond-il à la tentation dans le désert ?'],
+    ['Quelle distraction prend trop de place dans ma vie ?'],
+    'Choisis un moment sans réseaux sociaux ni divertissement. Profites-en pour lire la Bible et prier.',
+    'Seigneur, aide-moi à tourner davantage mon cœur vers toi.',
+    "Qu'ai-je remarqué en mettant cette distraction de côté ?"],
+  ['Écouter avant de répondre', 'Jacques 1:19-20 ; Proverbes 18:13',
+    ["Que nous conseille Jacques au sujet de l'écoute, de la parole et de la colère ?", "Pourquoi est-il important d'écouter avant de répondre ?"],
+    ['Dans quelles situations ai-je tendance à répondre trop vite ?'],
+    "Aujourd'hui, dans une conversation, laisse l'autre terminer. Redis avec tes mots ce que tu as compris et pose une question avant de donner ton avis.",
+    'Seigneur, apprends-moi à écouter avec patience et à répondre avec douceur.',
+    "Qu'est-ce que cette manière d'écouter a changé ?"],
+  ["Faire confiance à Dieu dans l'inquiétude", 'Matthieu 6:25-34 ; Philippiens 4:6-7',
+    ['Quelles images Jésus utilise-t-il pour nous parler de la sollicitude du Père ?', 'Que nous invite Paul à faire lorsque nous sommes inquiets ?'],
+    ['Quelles préoccupations occupent le plus mes pensées en ce moment ?'],
+    'Écris trois préoccupations. Distingue ce sur quoi tu peux agir de ce qui échappe à ton contrôle. Fais un petit pas là où tu le peux et confie le reste à Dieu dans la prière.',
+    'Père, aide-moi à te faire confiance tout en assumant mes responsabilités.',
+    "Quelle inquiétude ai-je confiée à Dieu aujourd'hui ?"],
+  ['Gérer ses finances avec sagesse', 'Proverbes 21:5 ; Luc 14:28-30',
+    ['Que nous apprend le proverbe sur la préparation ?', "Dans quel contexte Jésus parle-t-il de calculer le coût d'un projet ?"],
+    ['Quelles décisions concernant mon argent ai-je tendance à repousser ?'],
+    'Note tes revenus, tes dépenses essentielles et tes autres dépenses. Repère une dépense que tu pourrais ajuster et une décision à prendre. Garde ces informations pour toi.',
+    'Seigneur, donne-moi la sagesse de bien gérer ce que tu me confies.',
+    'Quelle décision puis-je prendre pour mieux gérer mon argent, sans me condamner ?'],
+  ["Vivre pleinement en Christ aujourd'hui", '1 Corinthiens 7:32-35 ; Colossiens 2:9-10',
+    ['Que dit Paul de la disponibilité pour le Seigneur dans le célibat ?', 'Où se trouve notre plénitude selon Colossiens ?'],
+    ["Est-ce que j'attends d'être en couple ou de voir ma situation changer pour profiter pleinement de ma vie ?"],
+    'Note trois activités ou projets qui ont du sens pour toi et que tu peux vivre dès maintenant. Choisis-en un pour cette semaine, quelle que soit ta situation amoureuse.',
+    'Seigneur, aide-moi à trouver ma joie en toi et à vivre pleinement la saison dans laquelle je suis.',
+    "Qu'est-ce que je n'ai plus besoin de remettre à plus tard ?"],
+  ['Servir sans vouloir tout porter', 'Marc 1:32-38 ; Exode 18:13-23',
+    ['Pourquoi Jésus décide-t-il de partir ailleurs malgré les demandes ?', 'Quel conseil Jéthro donne-t-il à Moïse ?'],
+    ['Est-ce que je pense devoir dire oui à tout pour bien servir ?'],
+    "Regarde les engagements que tu as pris. Choisis une tâche que tu pourrais confier à quelqu'un, reporter ou refuser avec respect. Parles-en à la personne concernée si nécessaire.",
+    'Seigneur, apprends-moi à servir avec sagesse et à reconnaître mes limites.',
+    "Quelle limite pourrait m'aider à mieux servir ?"],
+  ['Comprendre la grâce de Dieu', 'Luc 18:9-14 ; Éphésiens 2:8-10',
+    ['Quelle différence vois-tu entre les prières des deux hommes ?', 'Que nous apprend Paul sur le lien entre la grâce et les bonnes œuvres ?'],
+    ['Est-ce que je crois parfois que ma valeur devant Dieu dépend de tout ce que je fais ?'],
+    "Note les différences entre les deux prières. Repère une pensée qui te pousse à te comparer aux autres et demande-toi comment ces passages t'invitent à penser autrement.",
+    "Seigneur, garde mon cœur de l'orgueil et du découragement. Aide-moi à vivre dans ta grâce.",
+    'Comment la grâce de Dieu change-t-elle ma manière de vivre la discipline spirituelle ?'],
+  ["Oser encourager quelqu'un", 'Actes 9:26-28 ; 1 Thessaloniciens 5:11',
+    ['Comment Barnabas aide-t-il Saul à être accueilli ?', 'À quoi Paul encourage-t-il les croyants ?'],
+    ['Qui pourrais-je encourager sans attendre le moment parfait ?'],
+    "Envoie un message sincère à quelqu'un en lui disant précisément ce que tu apprécies chez lui ou en l'encourageant dans ce qu'il traverse. Prends aussi un moment pour prier pour cette personne si tu le souhaites.",
+    'Seigneur, aide-moi à trouver des paroles sincères qui font du bien aux autres.',
+    "Qu'est-ce qui m'a aidé à dépasser mon hésitation ?"],
+  ['Faire une place aux autres', 'Luc 14:12-14 ; Romains 12:13-16',
+    ["Quelles habitudes Jésus remet-il en question lorsqu'il parle des invitations ?", 'Comment Paul nous invite-t-il à accueillir les autres ?'],
+    ["Y a-t-il des personnes que j'oublie facilement dans mon entourage ?"],
+    "Lors d'une rencontre, va vers une personne qui semble seule. Invite-la à participer ou prends simplement de ses nouvelles, sans la forcer.",
+    'Seigneur, apprends-moi à accueillir les autres sans faire de différence.',
+    "Ai-je prêté attention à quelqu'un que je n'aurais pas forcément remarqué ?"],
+  ['Dieu est proche dans la souffrance', 'Psaume 34:18-19 ; Jean 11:32-36',
+    ['Que nous dit le psaume sur la proximité de Dieu ?', "Comment Jésus réagit-il à la tristesse de ceux qui l'entourent ?"],
+    ['Est-ce que je me sens obligé de cacher ma tristesse devant Dieu ?'],
+    'Prends un moment pour dire à Dieu ce que tu ressens vraiment. Écris ce dont tu as besoin et, si nécessaire, parle à une personne de confiance.',
+    'Seigneur, je te confie ma douleur. Aide-moi à me souvenir que tu es près de moi.',
+    "Qu'est-ce que la réaction de Jésus m'apprend sur son cœur ?"],
+  ["Passer de l'idée à l'action", 'Proverbes 16:3 ; Proverbes 24:27',
+    ['Que nous apprennent ces proverbes sur la préparation de nos projets et la confiance en Dieu ?'],
+    ["Quels projets n'avancent pas parce que j'essaie de tout faire à la fois ?"],
+    'Écris tes projets, choisis celui auquel tu peux donner la priorité et divise-le en trois petites étapes. Consacre vingt minutes à la première.',
+    'Seigneur, aide-moi à avancer avec sagesse, discipline et persévérance.',
+    "Quel pas ai-je réussi à faire aujourd'hui ?"],
+  ['Pardonner sans minimiser le mal', 'Éphésiens 4:31-32 ; Romains 12:17-21',
+    ['Quelles attitudes Paul nous invite-t-il à abandonner ?', 'Que dit-il sur la possibilité de vivre en paix avec les autres ?'],
+    ['Quelle blessure influence encore ma manière de réagir ?'],
+    "Repère une réaction liée à cette blessure que tu aimerais confier à Dieu. Réfléchis à une limite qui te protège et à un pas vers la paix qui ne te met pas en danger. Tu n'as pas à reprendre contact avec la personne.",
+    'Seigneur, aide-moi à renoncer à la vengeance et à avancer avec sagesse.',
+    'Quelle différence fais-je entre pardonner et se réconcilier ?'],
+  ['Donner avec un cœur généreux', '2 Corinthiens 9:6-8 ; Marc 12:41-44',
+    ['Avec quelle attitude Paul nous invite-t-il à donner ?', "Qu'est-ce que Jésus remarque chez la veuve ?"],
+    ['Est-ce que je donne librement ou parce que je me sens obligé ?'],
+    'Choisis un geste généreux qui respecte tes besoins essentiels : offrir du temps, partager un talent, donner un objet utile ou une somme selon tes moyens.',
+    'Seigneur, donne-moi un cœur généreux qui donne librement et avec joie.',
+    "Qu'est-ce qui motive ma générosité ?"],
+  ['Comprendre la venue de Jésus', 'Luc 2:1-20 ; Matthieu 1:18-25',
+    ['Quels événements entourent la naissance de Jésus ?', 'Que nous apprennent les annonces sur son identité et sa mission ?'],
+    ["Qu'est-ce que Noël représente pour moi au-delà des festivités ?"],
+    "Compare les deux récits : qui est présent, quelles annonces sont faites et comment les personnes réagissent-elles ? Note trois choses qui t'aident à comprendre pourquoi Jésus est venu.",
+    'Seigneur Jésus, aide-moi à mieux comprendre le sens de ta venue.',
+    "Quel détail de ces récits m'a particulièrement marqué ?"],
+  ['Faire de la place à Christ', 'Jean 1:1-14 ; Philippiens 2:5-8',
+    ['Comment Jean présente-t-il la Parole ?', 'Quelle attitude de Jésus Paul nous invite-t-il à considérer ?'],
+    ["Quelles habitudes m'empêchent parfois de prendre du temps avec Dieu ?"],
+    "Réserve un moment calme pour Dieu aujourd'hui. Choisis aussi un geste d'humilité envers quelqu'un. Si tu le souhaites, mets un divertissement de côté pour méditer ces passages.",
+    "Seigneur Jésus, apprends-moi à vivre avec l'humilité que tu nous as montrée.",
+    'Comment puis-je refléter ton humilité dans mon quotidien ?'],
+  ['Tenir ses engagements', 'Matthieu 5:33-37 ; Jacques 4:13-17',
+    ['Que nous enseigne Jésus sur la parole donnée ?', 'Avec quelle attitude Jacques nous invite-t-il à faire des projets ?'],
+    ['Quel engagement ai-je laissé de côté ?'],
+    "Choisis un engagement que tu peux encore tenir. Fais un premier pas ou, si tu ne peux plus le respecter, explique-le honnêtement à la personne concernée et cherche une solution avec elle.",
+    'Seigneur, aide-moi à être fidèle à ma parole et à reconnaître mes limites.',
+    'Comment puis-je prendre des engagements que je serai réellement capable de tenir ?'],
+  ['Se souvenir de la fidélité de Dieu', 'Lamentations 3:19-26 ; Psaume 103:1-5',
+    ["Que traverse l'auteur des Lamentations ?", 'Sur quoi repose son espérance malgré les difficultés ?'],
+    ['Quels bienfaits de Dieu ai-je tendance à oublier lorsque je traverse des épreuves ?'],
+    "Note trois moments pour lesquels tu peux remercier Dieu, sans minimiser ce que tu as traversé. Pour chacun, rappelle-toi ce qui t'a soutenu et prends un temps de reconnaissance.",
+    'Seigneur, aide-moi à me souvenir de ta fidélité même dans les saisons difficiles.',
+    "Quel souvenir nourrit ma confiance en Dieu aujourd'hui ?"],
+  ['Préparer la suite avec Dieu', 'Matthieu 6:33-34 ; Jacques 4:13-15',
+    ['Quelle priorité Jésus nous invite-t-il à donner au royaume de Dieu ?', 'Que nous rappelle Jacques au sujet de nos projets ?'],
+    ['Quels objectifs pour 2027 reflètent réellement ma foi et mes convictions ?'],
+    'Choisis trois priorités pour janvier. Pour chacune, prévois une action concrète à faire chaque semaine et un moment pour faire le point.',
+    'Seigneur, apprends-moi à te confier mes projets et à avancer avec humilité.',
+    'Quelle priorité mérite davantage de place dans ma vie ?'],
+  ["Grandir dans le fruit de l'Esprit", 'Galates 5:22-25 ; Jean 15:4-5',
+    ["Quelles qualités Paul décrit-il dans le fruit de l'Esprit ?", "Quelle image Jésus utilise-t-il pour nous montrer l'importance de demeurer en lui ?"],
+    ['Quel aspect de mon caractère aimerais-je laisser Dieu transformer ?'],
+    "Choisis deux qualités du fruit de l'Esprit. Pour chacune, pense à une situation récente et à la manière dont tu pourrais réagir différemment la prochaine fois.",
+    'Seigneur, aide-moi à demeurer en toi et à laisser ton Esprit transformer mon caractère.',
+    "Quelle qualité du fruit de l'Esprit aimerais-je cultiver davantage ?"],
+  ['Témoigner avec sincérité', 'Marc 5:18-20 ; 1 Pierre 3:15-16',
+    ["Que demande Jésus à l'homme qu'il a délivré ?", 'Avec quelle attitude Pierre nous invite-t-il à parler de notre foi ?'],
+    ["Qu'est-ce que je peux raconter sincèrement de ma marche avec Dieu ?"],
+    'Prépare un court témoignage : où tu en étais, ce que tu as appris et le prochain pas que tu souhaites faire. Partage-le si tu le souhaites, en respectant la vie privée des autres.',
+    'Seigneur, aide-moi à témoigner de toi avec vérité et douceur.',
+    "Qu'est-ce que j'aimerais transmettre aux autres à travers mon témoignage ?"],
+  ['Continuer à marcher avec Dieu', 'Romains 12:1-2 ; Colossiens 2:6-7',
+    ['Quel renouvellement Paul décrit-il dans Romains ?', 'Comment nous invite-t-il à poursuivre notre marche avec Christ dans Colossiens ?'],
+    ["Quelles habitudes m'ont réellement aidé à grandir avec Dieu ?"],
+    'Relis tes objectifs de départ si tu en as écrit. Choisis deux habitudes à garder en janvier, décide quand les pratiquer et réfléchis à la manière de reprendre si tu manques un jour.',
+    'Seigneur, aide-moi à continuer de marcher avec toi bien au-delà de décembre.',
+    "Qu'ai-je appris sur Dieu et quel est mon prochain pas avec lui ?"],
+];
+
+// Answer keys stay stable so notes already written stay attached to their
+// question. Day 1 keeps the keys of its first version (1 December).
+const CLES = { comprendre: ['comprendre', 'comprendre2'], examiner: ['examiner', 'examiner2'] };
+const CLES_JOUR_1 = { comprendre: ['caracteristiques', 'comprendre2'], examiner: ['difficiles', 'examiner2'] };
+
+function questionsDuJour(numero, comprendre, examiner) {
+  const cles = numero === 1 ? CLES_JOUR_1 : CLES;
+  return [
+    ...comprendre.map((texte, i) => ({ id: cles.comprendre[i], etape: 'comprendre', texte })),
+    ...examiner.map((texte, i) => ({ id: cles.examiner[i], etape: 'examiner', texte })),
+  ];
+}
+
 /** The 31 days, each with its date, its weekday pillar and its questions. */
-export const JOURS_PROGRAMME = JOURS.map(([titre, passage, action], i) => {
+export const JOURS_PROGRAMME = JOURS.map(([titre, passage, comprendre, examiner, action, priere, journal], i) => {
   const numero = i + 1;
   const date = new Date(PROGRAMME.year, PROGRAMME.month, numero);
   return {
@@ -92,14 +249,22 @@ export const JOURS_PROGRAMME = JOURS.map(([titre, passage, action], i) => {
     titre,
     passage,
     action,
-    questions: QUESTIONS_PAR_DEFAUT,
-    priere: PRIERE_PAR_DEFAUT,
-    soir: SOIR,
-    ...(numero === 1 ? JOUR_1 : {}),
+    questions: questionsDuJour(numero, comprendre, examiner),
+    priere,
+    soir: `${journal} ${LIBREMENT}`,
+    jeune: JOURS_JEUNE.includes(numero),
     pilier: PILIERS[date.getDay()],
     bilan: JOURS_BILAN.includes(numero) ? 'semaine' : numero === JOUR_BILAN_FINAL ? 'final' : null,
   };
 });
+
+/** Optional further reading, shown at the end of the programme page. */
+export const POUR_ALLER_PLUS_LOIN = [
+  { qui: 'Paul', theme: 'célibat et disponibilité pour Dieu', passage: '1 Corinthiens 7:7-8, 32-35' },
+  { qui: 'Élie', theme: 'apprendre à dépendre de Dieu', passage: '1 Rois 17–19' },
+  { qui: 'Betsaleel', theme: 'dons et mission', passage: 'Exode 31:1-11 ; 35:30-35' },
+  { qui: 'Moïse', theme: 'choix et renoncements', passage: 'Hébreux 11:24-27 ; Exode 3–4' },
+];
 
 /** Weeks shown as tabs on the Programme page (the programme starts on a Tuesday). */
 export const SEMAINES = [

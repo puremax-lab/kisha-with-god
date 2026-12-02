@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { BILANS, QUESTIONS_INITIAL, questionsDuBilan } from '../data/bilans.js';
+import { BILANS, OBJECTIFS, questionsDuBilan } from '../data/bilans.js';
 import { JOURS_PROGRAMME } from '../data/programme.js';
 import { dateLongue } from '../lib/dates.js';
 import { ecrireBilan, useCarnet } from '../lib/carnet.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
+import { typo } from '../lib/typo.js';
 
 function Question({ id, label, valeur, onChange, avant }) {
   return (
     <div className="champ-bloc question-bilan">
-      <label htmlFor={id} className="champ-label fort">{label}</label>
+      <label htmlFor={id} className="champ-label fort">{typo(label)}</label>
       {avant !== undefined && (
         <p className="avant"><span>Le 1er décembre, j'écrivais :</span> {avant || <em>rien</em>}</p>
       )}
@@ -51,13 +52,17 @@ export default function BilanForm({ id }) {
       <h1 className="titre-fiche">{bilan.titre}</h1>
 
       {id === 'final' && (
-        <section aria-labelledby="titre-comparer">
-          <h2 id="titre-comparer" className="sous-titre">Relire mon point de départ</h2>
-          <p className="discret">Les mêmes questions qu'au début : compare tes réponses.</p>
-          {QUESTIONS_INITIAL.map((q) => (
-            <Question key={q.id} id={`b-re-${q.id}`} label={q.texte} avant={depart[q.id]}
-              valeur={reponses[`re-${q.id}`]} onChange={(v) => ecrire(`re-${q.id}`, v)} />
-          ))}
+        <section aria-labelledby="titre-objectifs">
+          <h2 id="titre-objectifs" className="sous-titre">Relire mes trois objectifs</h2>
+          <p className="discret">Ce que tu avais écrit avant de commencer.</p>
+          <ol className="objectifs-relus">
+            {OBJECTIFS.map((o) => (
+              <li key={o.id}>
+                {depart[o.id]?.trim() ? depart[o.id] : <em>pas écrit</em>}
+                {depart[o.pas]?.trim() && <span className="discret"> · {depart[o.pas]}</span>}
+              </li>
+            ))}
+          </ol>
           <h2 className="sous-titre">Et maintenant</h2>
         </section>
       )}

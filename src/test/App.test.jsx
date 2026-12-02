@@ -8,7 +8,7 @@ describe('home page', () => {
     render(<Accueil aujourdhui={new Date(2026, 11, 2, 10)} />);
     const carte = screen.getByRole('heading', { name: 'A Heart to Serve' }).closest('section');
     expect(within(carte).getByText('Aujourd\'hui · mercredi 2 décembre')).toBeInTheDocument();
-    expect(within(carte).getByText('Servir dans le secret · Matthieu 6:1-4')).toBeInTheDocument();
+    expect(carte).toHaveTextContent('Servir avec humilité · Jean 13:1-17 ; Matthieu 6:1-4');
     expect(within(carte).getByRole('link', { name: /Commencer mon parcours/ })).toHaveAttribute('href', '#/jour/2');
   });
 

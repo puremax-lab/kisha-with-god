@@ -15,35 +15,35 @@ describe('programme page', () => {
   it('opens on the week of today and shows every day with its status', () => {
     render(<Programme aujourdhui={new Date(2026, 11, 9)} />);
     expect(screen.getByRole('button', { name: '7 – 13' })).toHaveAttribute('aria-pressed', 'true');
-    const jours = screen.getAllByRole('listitem');
+    const jours = within(screen.getByRole('list', { name: 'Jours de la semaine' })).getAllByRole('listitem');
     expect(jours).toHaveLength(7);
     const aujourdhui = screen.getByRole('link', { current: 'date' });
     expect(aujourdhui).toHaveAttribute('href', '#/jour/9');
-    expect(aujourdhui).toHaveTextContent('Examiner ses motivations');
+    expect(aujourdhui).toHaveTextContent('Mettre ses dons au service des autres');
     expect(aujourdhui).toHaveTextContent('À faire');
   });
 
   it('changes week', async () => {
     render(<Programme aujourdhui={new Date(2026, 11, 2)} />);
     await userEvent.click(screen.getByRole('button', { name: '28 – 31' }));
-    expect(screen.getAllByRole('listitem')).toHaveLength(4);
-    expect(screen.getByRole('link', { name: /Consacrer la nouvelle année/ })).toHaveTextContent('+ bilan final');
+    expect(within(screen.getByRole('list', { name: 'Jours de la semaine' })).getAllByRole('listitem')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: /Continuer à marcher avec Dieu/ })).toHaveTextContent('+ bilan final');
   });
 });
 
 describe('day sheet', () => {
   it('shows the five steps with the content of the day', () => {
     render(<Jour numero={1} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Examiner son cœur' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Aimer par nos actes' })).toBeInTheDocument();
     const titres = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(titres).toEqual(['Lire', 'Comprendre', 'M\'examiner', 'Agir aujourd\'hui', 'Prier · ce soir, faire le point']);
-    expect(screen.getByText('1 Corinthiens 13:4-7 ; Galates 5:22-23')).toBeInTheDocument();
-    expect(screen.getByLabelText('Ce que je peux faire autrement :')).toBeInTheDocument();
+    expect(titres).toEqual(['Lire', 'Comprendre', 'M\'examiner', 'Mettre en pratique', 'Prier et écrire']);
+    expect(screen.getByRole('region', { name: 'Lire' })).toHaveTextContent('1 Corinthiens 13:4-7 ; 1 Jean 3:16-18');
+    expect(screen.getByLabelText('Avec qui ai-je du mal à faire preuve de patience ou d\'attention ?')).toBeInTheDocument();
   });
 
   it('saves the answers on the phone as they are typed', async () => {
     render(<Jour numero={2} />);
-    await userEvent.type(screen.getByLabelText('Que retiens-tu de ce passage ?'), 'Donner en secret');
+    await userEvent.type(screen.getByLabelText('Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?'), 'Donner en secret');
     await userEvent.click(screen.getByRole('checkbox', { name: 'J\'ai lu le passage' }));
     expect(screen.getByRole('status')).toHaveTextContent('Enregistré sur ce téléphone ✓');
     const stocke = JSON.parse(localStorage.getItem('kwg-carnet-v1'));
@@ -52,7 +52,7 @@ describe('day sheet', () => {
     // The answers are still there after a reload.
     rechargerCarnet();
     render(<Jour numero={2} />);
-    expect(screen.getAllByLabelText('Que retiens-tu de ce passage ?').at(-1)).toHaveValue('Donner en secret');
+    expect(screen.getAllByLabelText('Pourquoi Pierre est-il surpris lorsque Jésus lui lave les pieds ?').at(-1)).toHaveValue('Donner en secret');
   });
 
   it('finishes a day and lets it be reopened', async () => {

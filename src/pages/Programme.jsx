@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { SEMAINES } from '../data/programme.js';
+import Passage from '../components/Passage.jsx';
+import { POUR_ALLER_PLUS_LOIN, SEMAINES } from '../data/programme.js';
+import { typo } from '../lib/typo.js';
 import { useJours } from '../lib/contenu.js';
 import { jourDuProgramme } from '../lib/dates.js';
 import { statutJour, useCarnet } from '../lib/carnet.js';
@@ -46,7 +48,7 @@ export default function Programme({ aujourdhui = new Date() }) {
         ))}
       </div>
 
-      <ul className="agenda">
+      <ul className="agenda" aria-label="Jours de la semaine">
         {jours.map((j) => {
           const statut = statutJour(carnet, j.numero);
           const estAujourdhui = j.numero === numeroAujourdhui;
@@ -59,9 +61,10 @@ export default function Programme({ aujourdhui = new Date() }) {
                   <span className="jour-pilier">{j.pilier.name}{estAujourdhui ? ' · aujourd\'hui' : ''}</span>
                   <span className="jour-titre">{j.titre}</span>
                   <span className="jour-passage">
-                    {j.passage}
+                    <Passage texte={j.passage} />
                     {j.bilan === 'semaine' && ' · + bilan de la semaine'}
                     {j.bilan === 'final' && ' · + bilan final'}
+                    {j.jeune && ' · temps à part'}
                   </span>
                 </span>
                 {avecEspace && <Statut statut={statut} />}
@@ -70,6 +73,16 @@ export default function Programme({ aujourdhui = new Date() }) {
           );
         })}
       </ul>
+
+      <section className="plus-loin" aria-labelledby="titre-plus-loin">
+        <h2 id="titre-plus-loin" className="sous-titre">Pour aller plus loin</h2>
+        <p className="discret">Facultatif : quatre personnages bibliques à découvrir quand tu veux.</p>
+        <ul>
+          {POUR_ALLER_PLUS_LOIN.map((p) => (
+            <li key={p.qui}><b>{p.qui}</b> : {typo(p.theme)}<span className="discret"> · <Passage texte={p.passage} /></span></li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

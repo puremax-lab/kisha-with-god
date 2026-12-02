@@ -1,32 +1,47 @@
-// Review questions, from page 8 of the brief.
+// Review questions, from Kisha's updated programme.
 
 export const QUESTIONS_INITIAL = [
   { id: 'relation', texte: 'Comment décrirais-je ma relation avec Dieu ?' },
+  { id: 'bible', texte: 'Quelle place la Bible occupe-t-elle dans mes journées ?' },
   { id: 'freine', texte: 'Qu\'est-ce qui me freine ?' },
-  { id: 'coeur', texte: 'Que porte mon cœur ?' },
-  { id: 'eloignent', texte: 'Quelles habitudes m\'éloignent de Dieu ?' },
-  { id: 'changer', texte: 'Qu\'ai-je envie de changer ?' },
-  { id: 'abandonner', texte: 'Que dois-je lui abandonner ?' },
-  { id: 'attentes', texte: 'Quelles sont mes attentes ?' },
+  { id: 'coeur', texte: 'Qu\'est-ce que je porte sur le cœur ?' },
+  { id: 'changer', texte: 'Qu\'aimerais-je changer ou laisser Dieu transformer en moi ?' },
+  { id: 'decouvrir', texte: 'Qu\'aimerais-je découvrir sur lui ?' },
 ];
+
+// Three personal goals, each with a small first step, written before day 1
+// and read again in the final review.
+export const OBJECTIFS = [
+  { id: 'objectif1', pas: 'pas1', titre: 'Mon premier objectif' },
+  { id: 'objectif2', pas: 'pas2', titre: 'Mon deuxième objectif' },
+  { id: 'objectif3', pas: 'pas3', titre: 'Mon troisième objectif' },
+];
+
+const QUESTIONS_OBJECTIFS = OBJECTIFS.flatMap((o) => [
+  { id: o.id, texte: o.titre },
+  { id: o.pas, texte: 'Un petit pas pour y arriver' },
+]);
+
+const PRIERE_DEPART = { id: 'priere', texte: 'Ma prière pour commencer' };
 
 export const QUESTIONS_SEMAINE = [
-  { id: 'appris', texte: 'Qu\'ai-je appris ?' },
-  { id: 'action', texte: 'Quelle action ai-je posée ?' },
-  { id: 'difficile', texte: 'Qu\'est-ce qui a été difficile ?' },
-  { id: 'travailler', texte: 'Sur quoi travailler ?' },
-  { id: 'priere', texte: 'Ma prière pour la suite' },
+  { id: 'dieu', texte: 'Qu\'ai-je découvert sur Dieu ?' },
+  { id: 'moi', texte: 'Qu\'ai-je découvert sur moi-même ?' },
+  { id: 'action', texte: 'Qu\'ai-je mis en pratique ?' },
+  { id: 'difficile', texte: 'Quelles difficultés ai-je rencontrées ?' },
+  { id: 'travailler', texte: 'Sur quoi aimerais-je travailler la semaine prochaine ?' },
+  { id: 'engagement', texte: 'Quel engagement concret puis-je prendre ?' },
 ];
 
-// The final review asks the initial questions again (to compare side by
-// side), then these.
+// The final review first shows the three goals written at the start, then these.
 export const QUESTIONS_FINAL = [
-  { id: 'changements', texte: 'Quels changements concrets ai-je vécus ?' },
-  { id: 'difficultes', texte: 'Quelles difficultés restent ?' },
-  { id: 'engagement1', texte: 'Mon premier engagement pour 2027' },
-  { id: 'engagement2', texte: 'Mon deuxième engagement pour 2027' },
-  { id: 'engagement3', texte: 'Mon troisième engagement pour 2027' },
-  { id: 'consecration', texte: 'Ma prière de consécration' },
+  { id: 'changements', texte: 'Qu\'est-ce qui a changé ?' },
+  { id: 'voir-dieu', texte: 'Comment est-ce que je vois Dieu aujourd\'hui ?' },
+  { id: 'habitudes', texte: 'Quelles habitudes m\'ont aidé ?' },
+  { id: 'difficultes', texte: 'Quelles difficultés restent présentes ?' },
+  { id: 'engagement1', texte: 'Mon premier engagement pour janvier' },
+  { id: 'engagement2', texte: 'Mon deuxième engagement pour janvier' },
+  { id: 'consecration', texte: 'Ma prière pour la suite' },
 ];
 
 /** The reviews, in order: the starting point, four Sundays and the 31st. */
@@ -40,7 +55,7 @@ export const BILANS = [
 ];
 
 export function questionsDuBilan(id) {
-  if (id === 'initial') return QUESTIONS_INITIAL;
+  if (id === 'initial') return [...QUESTIONS_INITIAL, ...QUESTIONS_OBJECTIFS, PRIERE_DEPART];
   if (id === 'final') return QUESTIONS_FINAL;
   return QUESTIONS_SEMAINE;
 }

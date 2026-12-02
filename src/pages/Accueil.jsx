@@ -1,6 +1,8 @@
 import lectrice from '../assets/lectrice.png';
+import Passage from '../components/Passage.jsx';
+import EcranAccueil from '../components/EcranAccueil.jsx';
+import GuideRapide from '../components/GuideRapide.jsx';
 import InvitationCompte from '../components/InvitationCompte.jsx';
-import { GUIDE_PDF } from '../config.js';
 import { PROGRAMME } from '../data/programme.js';
 import { useJours } from '../lib/contenu.js';
 import { dateLongue, jourDuProgramme } from '../lib/dates.js';
@@ -63,7 +65,7 @@ export default function Accueil({ faits = 0, departFait = true, invite = false, 
       <section className="carte-jour" aria-labelledby="titre-jour">
         <p className="carte-jour-date">Aujourd'hui · {dateLongue(jour.date)}</p>
         <h2 id="titre-jour" className="carte-jour-pilier">{jour.pilier.name}</h2>
-        <p className="carte-jour-theme">{jour.titre} · {jour.passage}</p>
+        <p className="carte-jour-theme">{jour.titre} · <Passage texte={jour.passage} /></p>
         <a href={`#/jour/${jour.numero}`} className="bouton-principal">
           {invite ? `Découvrir le jour ${jour.numero}` : faits === 0 ? 'Commencer mon parcours' : 'Continuer mon parcours'}
           <span aria-hidden="true">→</span>
@@ -75,16 +77,9 @@ export default function Accueil({ faits = 0, departFait = true, invite = false, 
           texte="Lis le programme librement. Pour écrire tes réponses, tenir ton journal et suivre ton parcours, crée ton espace." />
       )}
 
-      <details className="guide" open={invite}>
-        <summary>Comment ça marche&nbsp;?</summary>
-        <ol>
-          <li><b>Crée ton espace</b> depuis l'icône du profil, en haut à droite : gratuit et privé.</li>
-          <li><b>Chaque jour, ouvre ta fiche</b> : lire, comprendre, t'examiner, agir, prier. Rien n'est obligatoire, tout reste ouvert.</li>
-          <li><b>Note tes prières</b> dans le Journal et <b>coche tes habitudes</b>.</li>
-          <li><b>Fais le point</b> avec les bilans : au départ, chaque semaine et le 31 décembre.</li>
-        </ol>
-        <a href={GUIDE_PDF} className="lien" download>Télécharger le guide complet (PDF)</a>
-      </details>
+      <EcranAccueil />
+
+      <GuideRapide />
     </>
   );
 }

@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { useJours } from '../lib/contenu.js';
 import { dateComplete, dateISO, depuisISO, majuscule } from '../lib/dates.js';
 import { useCarnet } from '../lib/carnet.js';
+import { typo } from '../lib/typo.js';
 
 // Suggested questions from the brief, never compulsory.
 export const PISTES = [
-  'Qu\'est-ce qui m\'empêche d\'avancer aujourd\'hui ?',
-  'Qu\'est-ce que je porte sur mon cœur ?',
-  'Qu\'est-ce que je demande à Dieu ?',
-  'Qu\'est-ce que j\'ai envie de changer ?',
-  'Qu\'est-ce que j\'aimerais laisser Dieu transformer en moi ?',
-  'Qu\'ai-je compris ou vécu aujourd\'hui ?',
+  'Qu\'ai-je sur le cœur ?',
+  'Qu\'aimerais-je confier à Dieu ?',
+  'Qu\'ai-je appris ?',
 ];
 
 export const CATEGORIES = { priere: 'Prière', gratitude: 'Gratitude', reflexion: 'Réflexion' };
@@ -68,10 +66,10 @@ export default function Journal() {
         Écrire une nouvelle page <span aria-hidden="true">+</span>
       </a>
 
-      <h2 className="sous-titre">Besoin d'une piste ? <span className="discret">(facultatif)</span></h2>
+      <h2 className="sous-titre">Besoin d'une piste&nbsp;? <span className="discret">(facultatif)</span></h2>
       <ul className="pistes">
         {PISTES.map((p, i) => (
-          <li key={p}><a href={`#/journal/nouveau?piste=${i}`} className="piste">{p}</a></li>
+          <li key={p}><a href={`#/journal/nouveau?piste=${i}`} className="piste">{typo(p)}</a></li>
         ))}
       </ul>
 

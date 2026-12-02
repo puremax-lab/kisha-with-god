@@ -434,3 +434,29 @@ body.sans-defilement { overflow: hidden; }
 .bouton-rond { position: relative; }
 .bouton-rond.connecte { background: var(--espresso); color: var(--creme); }
 .bouton-rond.visiteur { width: auto; gap: 6px; padding: 0 14px 0 12px; border-radius: 22px; font: 700 13px var(--texte); color: var(--espresso); text-decoration: none; }
+
+/* ---- Home: steps of the guide, add to home screen ---- */
+.guide-etapes { counter-reset: etape; list-style: none; padding: 0 !important; }
+.guide-etapes li { counter-increment: etape; padding: 14px 0; border-top: 1px solid var(--sable); }
+.guide-etapes li + li { margin-top: 0 !important; }
+.guide-titre { margin: 0; font-weight: 700; }
+.guide-titre::before { content: counter(etape) '. '; color: var(--caramel-fonce); }
+.guide-etapes .discret { margin: 2px 0 0; }
+.guide-image { display: block; width: 100%; max-width: 300px; margin-top: 10px; border: 1px solid var(--sable); border-radius: 14px; }
+.ecran-accueil { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; }
+.ecran-accueil-icone { flex: none; border-radius: 12px; }
+.ecran-accueil .carte-titre { margin: 0; }
+.pas-installation { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.icone-texte { vertical-align: -3px; }
+
+/* ---- Optional time apart, Bible version, further reading ---- */
+.temps-a-part { margin: 14px 0 4px; padding: 14px 16px; border-radius: 14px; background: var(--sable); border: 1px solid var(--beige-dore); }
+.temps-a-part p { margin: 0; font-size: 14px; line-height: 1.5; }
+.temps-a-part .temps-a-part-titre { font-weight: 700; color: var(--caramel-fonce); margin-bottom: 4px; }
+.version-bible { margin: 2px 0 0; font-size: 12px; }
+.plus-loin { margin-top: 28px; }
+.plus-loin ul { list-style: none; padding: 0; margin: 10px 0 0; }
+.plus-loin li { padding: 10px 0; border-top: 1px solid var(--beige-dore); font-size: 14px; line-height: 1.5; }
+.objectifs-relus { padding-left: 20px; margin: 10px 0 4px; }
+.objectifs-relus li { margin-bottom: 6px; line-height: 1.5; }
+.reference { white-space: nowrap; }

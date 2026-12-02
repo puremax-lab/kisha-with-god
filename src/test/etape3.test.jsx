@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App.jsx';
 import Bilan from '../pages/Bilan.jsx';
@@ -38,8 +38,8 @@ describe('journal', () => {
   });
 
   it('starts from a suggested question', () => {
-    render(<EntreeJournal piste={2} aujourdhui={new Date(2026, 11, 2)} />);
-    expect(screen.getByLabelText('Titre (facultatif)')).toHaveValue('Qu\'est-ce que je demande à Dieu ?');
+    render(<EntreeJournal piste={1} aujourdhui={new Date(2026, 11, 2)} />);
+    expect(screen.getByLabelText('Titre (facultatif)')).toHaveValue('Qu\'aimerais-je confier à Dieu ?');
   });
 
   it('searches, filters, and shows the day sheets without copying them', async () => {
@@ -48,7 +48,7 @@ describe('journal', () => {
     ecrireReponse(3, 'comprendre', 'La Parole est utile');
     render(<Journal />);
     expect(screen.getAllByRole('link', { name: /Merci|Prière du soir|Jour 3/ })).toHaveLength(3);
-    expect(screen.getByRole('link', { name: /Jour 3 · Redécouvrir la Parole/ })).toHaveAttribute('href', '#/jour/3');
+    expect(screen.getByRole('link', { name: /Jour 3 · Comprendre la Parole pour la vivre/ })).toHaveAttribute('href', '#/jour/3');
     expect(stocke().journal).toHaveLength(2); // the day sheet is not duplicated
 
     await userEvent.click(screen.getByRole('button', { name: 'Gratitude' }));
@@ -74,9 +74,9 @@ describe('journal', () => {
 describe('habits', () => {
   it('ticks today\'s habits and shows the week', async () => {
     render(<Habitudes aujourdhui={new Date(2026, 11, 2)} />);
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Prier intentionnellement' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Prier' }));
     expect(stocke().coches['2026-12-02']).toEqual(['prier']);
-    const ligne = screen.getByRole('row', { name: /Prier intentionnellement/ });
+    const ligne = screen.getByRole('row', { name: /^Prier/ });
     expect(within(ligne).getByRole('img', { name: 'mercredi 2 décembre : fait' })).toBeInTheDocument();
     expect(within(ligne).getByRole('img', { name: 'mardi 1er décembre : pas coché' })).toBeInTheDocument();
   });
@@ -86,7 +86,7 @@ describe('habits', () => {
     basculerCoche('2026-12-03', 'prier');
     render(<Habitudes aujourdhui={new Date(2026, 11, 3)} />);
     await userEvent.click(screen.getByRole('button', { name: 'Mois' }));
-    const prier = screen.getAllByText('Prier intentionnellement').at(-1).closest('div');
+    const prier = screen.getAllByText('Prier').at(-1).closest('div');
     expect(prier).toHaveTextContent('2 jours sur 3');
   });
 
@@ -96,10 +96,10 @@ describe('habits', () => {
     await userEvent.type(screen.getByLabelText('Nouvelle habitude'), 'Se lever à 6 h');
     await userEvent.click(screen.getByRole('button', { name: 'Ajouter' }));
     const pauses = screen.getAllByRole('button', { name: 'Active' });
-    await userEvent.click(pauses[2]); // "Découvrir un mot biblique"
+    await userEvent.click(pauses[2]); // "Méditer"
     await userEvent.click(screen.getByRole('button', { name: 'Terminé' }));
     expect(screen.getByRole('checkbox', { name: 'Se lever à 6 h' })).toBeInTheDocument();
-    expect(screen.queryByRole('checkbox', { name: 'Découvrir un mot biblique' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Méditer' })).not.toBeInTheDocument();
   });
 
   it('keeps the word of the day', async () => {
@@ -124,17 +124,20 @@ describe('reviews', () => {
   it('saves a Sunday review', async () => {
     render(<BilanForm id="semaine-1" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Bilan de la semaine 1' })).toBeInTheDocument();
-    await userEvent.type(screen.getByLabelText('Qu\'ai-je appris ?'), 'La patience');
-    expect(stocke().bilans['semaine-1']).toEqual({ appris: 'La patience' });
+    await userEvent.type(screen.getByLabelText('Qu\'ai-je découvert sur Dieu ?'), 'La patience');
+    expect(stocke().bilans['semaine-1']).toEqual({ dieu: 'La patience' });
   });
 
-  it('shows the starting answers next to the final ones', async () => {
-    ecrireBilan('initial', 'relation', 'Sincère, mais pas assez régulière');
+  it('asks for three goals at the start and shows them again in the final review', async () => {
+    render(<BilanForm id="initial" />);
+    await userEvent.type(screen.getByLabelText('Mon premier objectif'), 'Lire chaque matin');
+    await userEvent.type(screen.getAllByLabelText('Un petit pas pour y arriver')[0], 'Bible sur la table');
+    cleanup();
     render(<BilanForm id="final" />);
-    expect(screen.getByText('Sincère, mais pas assez régulière')).toBeInTheDocument();
-    await userEvent.type(screen.getAllByLabelText('Comment décrirais-je ma relation avec Dieu ?')[0], 'Plus proche');
-    await userEvent.type(screen.getByLabelText('Ma prière de consécration'), 'Merci');
-    expect(stocke().bilans.final).toEqual({ 're-relation': 'Plus proche', consecration: 'Merci' });
+    const objectifs = screen.getByRole('heading', { name: 'Relire mes trois objectifs' }).closest('section');
+    expect(within(objectifs).getByText(/Lire chaque matin/)).toHaveTextContent('Lire chaque matin · Bible sur la table');
+    await userEvent.type(screen.getByLabelText('Ma prière pour la suite'), 'Merci');
+    expect(stocke().bilans.final).toEqual({ consecration: 'Merci' });
   });
 
   it('counts this week\'s ticked habits', () => {
