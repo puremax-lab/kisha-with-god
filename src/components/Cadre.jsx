@@ -1,6 +1,6 @@
 import Icone from './Icone.jsx';
 import logo from '../assets/logo.png';
-import { INSTAGRAM_URL } from '../config.js';
+import { GUIDE_PDF, INSTAGRAM_URL } from '../config.js';
 import { effacerAvis, useCompte } from '../lib/sync.js';
 
 export const ONGLETS = [
@@ -13,7 +13,8 @@ export const ONGLETS = [
 
 /** The frame shared by every tab: name and logo on top, Instagram link, tab bar. */
 export default function Cadre({ route, children }) {
-  const { avis } = useCompte();
+  const { avis, session, disponible, pret } = useCompte();
+  const visiteur = disponible && pret && !session;
   return (
     <div className="cadre">
       <header className="entete">
@@ -21,8 +22,10 @@ export default function Cadre({ route, children }) {
           <img src={logo} alt="" className="marque-logo" width="44" height="44" />
           <span className="marque-nom">Kisha with God</span>
         </a>
-        <a href="#/profil" className="bouton-rond" aria-label="Mon profil">
+        <a href="#/profil" className={session ? 'bouton-rond connecte' : visiteur ? 'bouton-rond visiteur' : 'bouton-rond'}
+          aria-label={session ? 'Mon profil (connecté·e)' : undefined}>
           <Icone nom="profil" taille={20} />
+          {visiteur ? <span>Se connecter</span> : !session && <span className="visuellement-cache">Mon profil</span>}
         </a>
       </header>
 
@@ -41,6 +44,7 @@ export default function Cadre({ route, children }) {
           <Icone nom="instagram" taille={16} />
           Kisha with God
         </a>
+        <a href={GUIDE_PDF} download>Guide (PDF)</a>
         <a href="#/confidentialite">Confidentialité</a>
       </footer>
 

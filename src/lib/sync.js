@@ -40,6 +40,7 @@ export function planifier(carnet, distants) {
 let etat = {
   disponible: Boolean(clientParDefaut), // false when the site has no Supabase settings
   session: null,
+  pret: false, // true once Supabase has said whether someone is signed in
   statut: 'local', // 'local' | 'synchro' | 'ok' | 'hors-ligne' | 'erreur'
   recuperation: false, // arrived from a "reset my password" email
   avis: null, // 'active' | 'lien-expire': result of a link opened from an email
@@ -229,10 +230,14 @@ export async function supprimerCompte() {
 export function demarrerSynchro(c = clientParDefaut) {
   client = c;
   // Supabase sends the existing session right away (INITIAL_SESSION).
-  poser({ disponible: Boolean(c), session: null, statut: 'local', recuperation: false, avis: null });
+  poser({ disponible: Boolean(c), pret: !c, session: null, statut: 'local', recuperation: false, avis: null });
   if (!c) return () => {};
+  // Supabase answers from this phone's storage, so this only guards against a stuck start.
+  const secours = setTimeout(() => poser({ pret: true }), 3000);
   const { data } = c.auth.onAuthStateChange((evenement, session) => {
+    clearTimeout(secours);
     poser({
+      pret: true,
       session,
       statut: session ? etat.statut : 'local',
       ...(evenement === 'PASSWORD_RECOVERY' ? { recuperation: true } : {}),
@@ -247,6 +252,7 @@ export function demarrerSynchro(c = clientParDefaut) {
   window.addEventListener('online', enLigne);
   traiterLienEmail();
   return () => {
+    clearTimeout(secours);
     data.subscription.unsubscribe();
     arreterChangements();
     window.removeEventListener('online', enLigne);

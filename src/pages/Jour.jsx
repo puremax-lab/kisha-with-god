@@ -3,6 +3,8 @@ import { useJours } from '../lib/contenu.js';
 import { dateLongue } from '../lib/dates.js';
 import { basculerFait, ecrireReponse, useCarnet } from '../lib/carnet.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
+import InvitationCompte from '../components/InvitationCompte.jsx';
+import { useAcces } from '../lib/acces.js';
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -21,7 +23,9 @@ function Etape({ numero, fait, titre, children }) {
   );
 }
 
-function Champ({ id, label, valeur, onChange, placeholder = 'Écris ici, rien n\'est obligatoire' }) {
+function Champ({ id, label, valeur, onChange, lecture, placeholder = 'Écris ici, rien n\'est obligatoire' }) {
+  // Without a space, the question is shown to think about, with nowhere to type.
+  if (lecture) return <p className="question-lecture">{label}</p>;
   return (
     <div className="champ-bloc">
       <label htmlFor={id} className="champ-label">{label}</label>
@@ -39,6 +43,8 @@ export default function Jour({ numero, apercu = null }) {
   const carnet = useCarnet();
   const [modifie, setModifie] = useState(false);
   const jours = useJours();
+  const acces = useAcces();
+  const lecture = !apercu && acces === 'invite';
   const jour = apercu || jours[numero - 1];
   const reponses = apercu ? {} : carnet.reponses[numero] || {};
   const termine = carnet.faits.includes(numero);
@@ -62,42 +68,48 @@ export default function Jour({ numero, apercu = null }) {
               strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </a>
           <span className="fiche-numero">Day {String(numero).padStart(2, '0')} / 31</span>
-          <EtatSauvegarde modifie={modifie} />
+          {!lecture && <EtatSauvegarde modifie={modifie} />}
         </div>
       )}
 
       <p className="discret fiche-date">{dateLongue(jour.date)} · {jour.pilier.name}</p>
       <h1 className="titre-fiche">{jour.titre}</h1>
+      {acces === 'invite' && !apercu && (
+        <InvitationCompte compacte retour={`jour/${numero}`} titre="Envie d'écrire tes réponses ?"
+          texte="Crée ton espace : c'est gratuit, et personne d'autre ne peut lire ce que tu écris." />
+      )}
 
       <div className="etapes">
         <Etape numero={1} titre="Lire" fait={reponses.lu === true}>
           <p className="etape-texte">{jour.passage}</p>
-          <label className="case-lu">
-            <input type="checkbox" checked={reponses.lu === true} onChange={(e) => ecrire('lu', e.target.checked)} />
-            J'ai lu le passage
-          </label>
+          {!lecture && (
+            <label className="case-lu">
+              <input type="checkbox" checked={reponses.lu === true} onChange={(e) => ecrire('lu', e.target.checked)} />
+              J'ai lu le passage
+            </label>
+          )}
         </Etape>
 
         <Etape numero={2} titre="Comprendre" fait={comprendre.some((q) => rempli(reponses[q.id]))}>
           {comprendre.map((q) => (
-            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} />
+            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} lecture={lecture} />
           ))}
         </Etape>
 
         <Etape numero={3} titre="M'examiner" fait={examiner.some((q) => rempli(reponses[q.id]))}>
           {examiner.map((q) => (
-            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} />
+            <Champ key={q.id} id={`q-${numero}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} lecture={lecture} />
           ))}
         </Etape>
 
         <Etape numero={4} titre="Agir aujourd'hui" fait={rempli(reponses.action)}>
           <Champ id={`q-${numero}-action`} label={jour.action} valeur={reponses.action}
-            onChange={(v) => ecrire('action', v)} placeholder="Mon action concrète" />
+            onChange={(v) => ecrire('action', v)} lecture={lecture} placeholder="Mon action concrète" />
         </Etape>
 
         <Etape numero={5} titre="Prier · ce soir, faire le point" fait={rempli(reponses.soir)}>
           <p className="etape-texte">{jour.priere}</p>
-          <Champ id={`q-${numero}-soir`} label={jour.soir} valeur={reponses.soir} onChange={(v) => ecrire('soir', v)} />
+          <Champ id={`q-${numero}-soir`} label={jour.soir} valeur={reponses.soir} onChange={(v) => ecrire('soir', v)} lecture={lecture} />
         </Etape>
       </div>
 
@@ -105,15 +117,19 @@ export default function Jour({ numero, apercu = null }) {
         {numero > 1
           ? <a href={`#/jour/${numero - 1}`} className="fleche" aria-label={`Jour ${numero - 1}`}>←</a>
           : <span className="fleche vide" aria-hidden="true" />}
-        <button type="button" className={termine ? 'bouton-principal termine' : 'bouton-principal'}
-          aria-pressed={termine} onClick={() => basculerFait(numero)}>
-          {termine ? 'Journée terminée ✓' : 'Terminer ma journée'}
-        </button>
+        {lecture ? (
+          <a href={`#/profil?inscription=1&retour=jour/${numero}`} className="bouton-principal">Créer mon espace pour écrire</a>
+        ) : (
+          <button type="button" className={termine ? 'bouton-principal termine' : 'bouton-principal'}
+            aria-pressed={termine} onClick={() => basculerFait(numero)}>
+            {termine ? 'Journée terminée ✓' : 'Terminer ma journée'}
+          </button>
+        )}
         {numero < 31
           ? <a href={`#/jour/${numero + 1}`} className="fleche" aria-label={`Jour ${numero + 1}`}>→</a>
           : <span className="fleche vide" aria-hidden="true" />}
       </div>}
-      {termine && !apercu && <p className="discret centre">Tu peux revenir modifier tes réponses quand tu veux. Touche le bouton pour rouvrir la journée.</p>}
+      {termine && !apercu && !lecture && <p className="discret centre">Tu peux revenir modifier tes réponses quand tu veux. Touche le bouton pour rouvrir la journée.</p>}
     </article>
   );
 }

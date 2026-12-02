@@ -3,6 +3,7 @@ import { SEMAINES } from '../data/programme.js';
 import { useJours } from '../lib/contenu.js';
 import { jourDuProgramme } from '../lib/dates.js';
 import { statutJour, useCarnet } from '../lib/carnet.js';
+import { useAcces } from '../lib/acces.js';
 
 const ABREGES = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 const STATUTS = { fait: 'Fait', 'en-cours': 'En cours', 'a-faire': 'À faire' };
@@ -24,6 +25,7 @@ function Statut({ statut }) {
 
 export default function Programme({ aujourdhui = new Date() }) {
   const carnet = useCarnet();
+  const avecEspace = useAcces() === 'ecrire'; // a visitor has no progress to show
   const numeroAujourdhui = jourDuProgramme(aujourdhui);
   const [semaine, setSemaine] = useState(() =>
     SEMAINES.findIndex((s) => numeroAujourdhui >= s.debut && numeroAujourdhui <= s.fin));
@@ -62,7 +64,7 @@ export default function Programme({ aujourdhui = new Date() }) {
                     {j.bilan === 'final' && ' · + bilan final'}
                   </span>
                 </span>
-                <Statut statut={statut} />
+                {avecEspace && <Statut statut={statut} />}
               </a>
             </li>
           );

@@ -11,19 +11,29 @@ import EntreeJournal from './pages/EntreeJournal.jsx';
 import Habitudes from './pages/Habitudes.jsx';
 import Journal from './pages/Journal.jsx';
 import Jour from './pages/Jour.jsx';
+import PageInvitation from './pages/PageInvitation.jsx';
 import Programme from './pages/Programme.jsx';
 import { bilanCommence, useCarnet } from './lib/carnet.js';
+import { useAcces } from './lib/acces.js';
 import { useRoute } from './lib/route.js';
 
+// Tabs that hold what the participant writes: a space is needed to use them.
+const PERSONNELLES = ['journal', 'habitudes', 'bilan'];
+
 /** Which page to show for a route, and which tab it belongs to. */
-function choisirPage(route, carnet) {
+function choisirPage(route, carnet, acces) {
   const [chemin, requete = ''] = route.split('?');
   const [section, sousPage] = chemin.split('/');
   const params = new URLSearchParams(requete);
 
+  if (PERSONNELLES.includes(section) && acces !== 'ecrire') {
+    return [section, acces === 'invite' ? <PageInvitation section={section} /> : null];
+  }
+
   switch (section) {
     case 'accueil':
-      return ['accueil', <Accueil faits={carnet.faits.length} departFait={bilanCommence(carnet, 'initial')} />];
+      return ['accueil', <Accueil faits={carnet.faits.length} departFait={bilanCommence(carnet, 'initial')}
+        invite={acces === 'invite'} />];
     case 'programme':
       return ['programme', <Programme />];
     case 'jour': {
@@ -45,7 +55,7 @@ function choisirPage(route, carnet) {
     case 'bilan':
       return ['bilan', sousPage ? <BilanForm key={sousPage} id={sousPage} /> : <Bilan />];
     case 'profil':
-      return [null, <Profil />];
+      return [null, <Profil key={route} inscription={params.has('inscription')} retour={params.get('retour')} />];
     case 'admin': {
       const numero = Number(chemin.split('/')[2]);
       if (sousPage === 'jour' && Number.isInteger(numero) && numero >= 1 && numero <= 31) {
@@ -64,6 +74,7 @@ function choisirPage(route, carnet) {
 export default function App() {
   const route = useRoute();
   const carnet = useCarnet();
-  const [onglet, page] = choisirPage(route, carnet);
+  const acces = useAcces();
+  const [onglet, page] = choisirPage(route, carnet, acces);
   return <Cadre route={onglet}>{page}</Cadre>;
 }

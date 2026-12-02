@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { exporterCarnet, useCarnet } from '../lib/carnet.js';
 import { useAdmin } from '../lib/admin.js';
+import { retourSur } from '../lib/acces.js';
 import {
   changerMotDePasse, creerCompte, demanderNouveauMotDePasse, effacerAvis, renvoyerEmail, seConnecter,
   seDeconnecter, supprimerCompte, synchroniser, useCompte, verifierCode,
@@ -123,8 +124,8 @@ function FenetreCode({ boite, retour }) {
     try {
       await verifierCode(boite.email, code, boite.type);
       garderBoite(null);
-      // A new account goes home; a password reset continues on this page.
-      if (inscription) window.location.hash = '#/';
+      // A new account goes back where it came from; a password reset continues on this page.
+      if (inscription) window.location.hash = `#/${retourSur(boite.retour)}`;
     } catch (err) {
       setMessage({ ok: false, texte: traduire(err) });
     } finally {
@@ -176,8 +177,9 @@ function FenetreCode({ boite, retour }) {
   );
 }
 
-function Connexion() {
-  const [mode, setMode] = useState('connexion'); // 'connexion' | 'inscription' | 'oubli'
+function Connexion({ inscription = false, retour = '' }) {
+  const [mode, setMode] = useState(inscription ? 'inscription' : 'connexion'); // 'connexion' | 'inscription' | 'oubli'
+  const apres = `#/${retourSur(retour)}`; // back to the page that asked for a space
   const [email, setEmail] = useState('');
   const [mdp, setMdp] = useState('');
   const [accord, setAccord] = useState(false);
@@ -187,7 +189,7 @@ function Connexion() {
   const [nonActive, setNonActive] = useState(false);
 
   const attendreEmail = (type) => {
-    const nouvelle = { email: email.trim(), type };
+    const nouvelle = { email: email.trim(), type, retour: retourSur(retour) };
     garderBoite(nouvelle);
     setBoite(nouvelle);
   };
@@ -200,12 +202,12 @@ function Connexion() {
     try {
       if (mode === 'connexion') {
         await seConnecter(email, mdp);
-        window.location.hash = '#/'; // home shows today's day
+        window.location.hash = apres;
       }
       if (mode === 'inscription') {
         const aConfirmer = await creerCompte(email, mdp);
         if (aConfirmer) attendreEmail('email');
-        else window.location.hash = '#/';
+        else window.location.hash = apres;
       }
       if (mode === 'oubli') {
         await demanderNouveauMotDePasse(email);
@@ -237,7 +239,8 @@ function Connexion() {
   return (
     <>
       <p className="discret">
-        Crée ton espace pour retrouver tes réponses sur tous tes appareils. Sans compte, tout reste sur ce téléphone.
+        Ton espace te permet d'écrire tes réponses, ton journal et tes habitudes, et de les retrouver sur tous tes
+        appareils. C'est gratuit, et personne d'autre ne peut lire ce que tu écris.
       </p>
       <div className="bascule espace-haut" role="group" aria-label="Choisir">
         {onglet('connexion', 'Me connecter')}
@@ -268,7 +271,6 @@ function Connexion() {
                 {' '}<a href="#/confidentialite">Politique de confidentialité</a>
               </span>
             </label>
-            <p className="discret espace-haut">Tes réponses déjà écrites sur ce téléphone seront ajoutées à ton espace.</p>
           </>
         )}
         <button type="submit" className="bouton-principal centre-contenu espace-haut"
@@ -362,7 +364,7 @@ function MonEspace({ compte }) {
   );
 }
 
-export default function Profil() {
+export default function Profil({ inscription = false, retour = '' }) {
   const compte = useCompte();
   const carnet = useCarnet();
 
@@ -382,7 +384,7 @@ export default function Profil() {
         </>
       )}
       {compte.disponible && compte.recuperation && <NouveauMotDePasse />}
-      {compte.disponible && !compte.recuperation && (compte.session ? <MonEspace compte={compte} /> : <Connexion />)}
+      {compte.disponible && !compte.recuperation && (compte.session ? <MonEspace compte={compte} /> : <Connexion inscription={inscription} retour={retour} />)}
     </>
   );
 }
