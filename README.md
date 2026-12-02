@@ -27,6 +27,7 @@ I built it end to end: specification review, three design proposals (she chose o
 - **Every day stays open:** start late or catch up whenever you want. The programme groups the 31 days by week; once signed in, each day shows its status.
 - **Journal, habits and reviews:** a starting review with three personal goals, a review every Sunday and a final review on the 31st that shows those goals again.
 - **Read first, sign up later:** visitors can read the whole programme. Writing needs a free account, and the app says so clearly instead of letting people type answers that would be lost.
+- **Encouragement along the way:** finishing a day opens a short message with a verse and the progress (a different message for each of the 31 days). New journal pages, reviews and a full day of habits get one too, and a new account is welcomed. When the app is opened and today is not finished yet, a gentle reminder appears, once a day.
 - **Installable:** it can be added to the home screen with its own icon (web app manifest, service worker) and opened offline.
 
 ![Day sheet on a computer](docs/screenshots/desktop-day.jpg)
@@ -65,6 +66,12 @@ Phone (React)                         Supabase
 - **GitHub Actions** lints, tests and builds on every push and pull request, then deploys `main` to GitHub Pages.
 - **Mobile:** every page checked for horizontal overflow from 320 to 430 px wide, as a visitor and signed in.
 - **French typography:** a small helper adds the non-breaking spaces French needs before `? ! : ;` and inside « ».
+
+## Performance
+
+- **Light images:** the logo and illustrations are served as small WebP files (the logo went from 679 KB to 7.5 KB); the full-size originals stay in `design/`.
+- **Code splitting:** the admin pages are loaded on demand, so participants never download them.
+- **Service worker:** built files have a hash in their name and are served from the phone on repeat visits; pages are fetched from the network first, so updates show up right away.
 
 ## Stack
 
