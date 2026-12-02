@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { exporterCarnet, useCarnet } from '../lib/carnet.js';
 import { useAdmin } from '../lib/admin.js';
 import {
@@ -90,13 +90,25 @@ function NouveauMotDePasse() {
   );
 }
 
-/** Shown right after an email is sent: what to do next, in big. */
-function VerifieTaBoite({ boite, retour }) {
+/** Pop-up shown right after an email is sent: type the code, and you're in. */
+function FenetreCode({ boite, retour }) {
   const [code, setCode] = useState('');
   const [message, setMessage] = useState(null);
   const [occupe, setOccupe] = useState(false);
   const [pause, setPause] = useState(0); // seconds before another email can be sent
+  const champ = useRef(null);
   const inscription = boite.type === 'email';
+
+  useEffect(() => {
+    champ.current?.focus();
+    const touche = (e) => { if (e.key === 'Escape') retour(); };
+    document.addEventListener('keydown', touche);
+    document.body.classList.add('sans-defilement');
+    return () => {
+      document.removeEventListener('keydown', touche);
+      document.body.classList.remove('sans-defilement');
+    };
+  }, [retour]);
 
   useEffect(() => {
     if (!pause) return undefined;
@@ -126,41 +138,41 @@ function VerifieTaBoite({ boite, retour }) {
       if (inscription) await renvoyerEmail(boite.email);
       else await demanderNouveauMotDePasse(boite.email);
       setPause(60);
-      setMessage({ ok: true, texte: 'C\'est renvoyé : regarde à nouveau ta boîte mail.' });
+      setMessage({ ok: true, texte: "C'est renvoyé : regarde à nouveau ta boîte mail." });
     } catch (err) {
       setMessage({ ok: false, texte: traduire(err) });
     }
   };
 
   return (
-    <section className="carte boite-mail" aria-labelledby="titre-boite">
-      <h2 id="titre-boite" className="titre-boite">Vérifie ta boîte mail</h2>
-      <p>
-        Un e-mail vient de partir à <b>{boite.email}</b>
-        {inscription ? ' pour activer ton espace.' : ' pour choisir un nouveau mot de passe.'}
-      </p>
-      <ol className="etapes-mail">
-        <li>Ouvre l'e-mail de <b>Kisha with God</b>. Pas reçu d'ici une minute ? Regarde dans les spams ou l'onglet Promotions.</li>
-        <li>Appuie sur le bouton de l'e-mail : il t'ouvre directement ton espace.</li>
-      </ol>
-      <form onSubmit={valider} className="espace-haut">
-        <label htmlFor="code" className="champ-label">
-          Tu lis tes e-mails sur un autre appareil ? Tape ici le code écrit dans l'e-mail :
-        </label>
-        <div className="ligne-code">
-          <input id="code" className="champ-cadre champ-code" inputMode="numeric" autoComplete="one-time-code"
+    <div className="voile">
+      <section className="fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-fenetre">
+        <button type="button" className="fermer" aria-label="Fermer et changer d'adresse" onClick={retour}>×</button>
+        <h2 id="titre-fenetre" className="titre-fenetre">Entre ton code</h2>
+        <p>
+          Un code vient de partir à <b>{boite.email}</b>
+          {inscription ? ' pour activer ton espace.' : ' pour choisir un nouveau mot de passe.'}
+        </p>
+        <form onSubmit={valider}>
+          <label htmlFor="code" className="champ-label espace-haut">Code reçu par e-mail</label>
+          <input id="code" ref={champ} className="champ-cadre champ-code" inputMode="numeric" autoComplete="one-time-code"
             maxLength={12} required value={code} onChange={(e) => setCode(e.target.value)} />
-          <button type="submit" className="bouton-principal" disabled={occupe}>{occupe ? 'Un instant…' : 'Valider'}</button>
+          <button type="submit" className="bouton-principal centre-contenu espace-haut" disabled={occupe}>
+            {occupe ? 'Un instant…' : inscription ? 'Activer mon espace' : 'Valider le code'}
+          </button>
+        </form>
+        {message && <p className={message.ok ? 'message' : 'message erreur'} role={message.ok ? 'status' : 'alert'}>{message.texte}</p>}
+        <p className="discret espace-haut">
+          Pas reçu d'ici une minute ? Regarde dans les spams ou l'onglet Promotions. Tu peux aussi simplement appuyer sur le bouton de l'e-mail.
+        </p>
+        <div className="actions-boite">
+          <button type="button" className="lien" disabled={pause > 0} onClick={renvoyer}>
+            {pause > 0 ? `Renvoyer l'e-mail (dans ${pause} s)` : "Renvoyer l'e-mail"}
+          </button>
+          <button type="button" className="lien" onClick={retour}>Changer d'adresse e-mail</button>
         </div>
-      </form>
-      {message && <p className={message.ok ? 'message' : 'message erreur'} role={message.ok ? 'status' : 'alert'}>{message.texte}</p>}
-      <div className="actions-boite">
-        <button type="button" className="lien" disabled={pause > 0} onClick={renvoyer}>
-          {pause > 0 ? `Renvoyer l'e-mail (dans ${pause} s)` : 'Renvoyer l\'e-mail'}
-        </button>
-        <button type="button" className="lien" onClick={retour}>Changer d'adresse e-mail</button>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -216,9 +228,7 @@ function Connexion() {
     }
   };
 
-  if (boite) {
-    return <VerifieTaBoite boite={boite} retour={() => { garderBoite(null); setBoite(null); }} />;
-  }
+  const fermer = useCallback(() => { garderBoite(null); setBoite(null); }, []);
 
   const onglet = (cle, libelle) => (
     <button type="button" aria-pressed={mode === cle} onClick={() => { setMode(cle); setMessage(null); }}>{libelle}</button>
@@ -278,6 +288,7 @@ function Connexion() {
           <button type="button" className="lien espace-haut" onClick={() => setMode('connexion')}>Retour à la connexion</button>
         )}
       </form>
+      {boite && <FenetreCode boite={boite} retour={fermer} />}
     </>
   );
 }

@@ -135,7 +135,7 @@ describe('profile page', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /J'accepte/ }));
     await userEvent.click(creer);
     expect(client.auth.signUp).toHaveBeenCalledWith(expect.objectContaining({ email: 'nouveau@example.com', password: 'un-mot-de-passe' }));
-    expect(screen.getByRole('heading', { name: 'Vérifie ta boîte mail' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Entre ton code' })).toBeInTheDocument();
   });
 
   it('explains a wrong password in French', async () => {
@@ -224,7 +224,7 @@ describe('emails: confirming an account and resetting a password', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('shows a clear "check your inbox" screen and accepts the code from the email', async () => {
+  it('opens a pop-up for the code from the email, then goes home', async () => {
     const client = fauxSupabase();
     demarrerSynchro(client);
     render(<Profil />);
@@ -234,12 +234,12 @@ describe('emails: confirming an account and resetting a password', () => {
     await userEvent.click(screen.getByRole('checkbox'));
     await userEvent.click(screen.getAllByRole('button', { name: 'Créer mon espace' }).at(-1));
 
-    expect(screen.getByRole('heading', { name: 'Vérifie ta boîte mail' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Entre ton code' })).toBeInTheDocument();
     expect(screen.getByText('nouvelle@example.com')).toBeInTheDocument();
     expect(screen.getByText(/spams/)).toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText(/Tape ici le code/), '123 456');
-    await userEvent.click(screen.getByRole('button', { name: 'Valider' }));
+    await userEvent.type(screen.getByLabelText('Code reçu par e-mail'), '123 456');
+    await userEvent.click(screen.getByRole('button', { name: 'Activer mon espace' }));
     expect(client.auth.verifyOtp).toHaveBeenCalledWith({ email: 'nouvelle@example.com', token: '123456', type: 'email' });
     expect(window.location.hash).toBe('#/');
   });
