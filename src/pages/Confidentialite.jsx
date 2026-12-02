@@ -40,7 +40,7 @@ export default function Confidentialite() {
 
       <h2>Tes droits</h2>
       <p>
-        Depuis « Mon profil », tu peux exporter toutes tes données et supprimer ton espace : tout est alors effacé.
+        Depuis «&nbsp;Mon profil&nbsp;», tu peux exporter toutes tes données et supprimer ton espace : tout est alors effacé.
         Pour toute autre demande : [adresse e-mail de contact].
       </p>
       <p><a href="#/profil" className="lien">Retour à mon profil</a></p>

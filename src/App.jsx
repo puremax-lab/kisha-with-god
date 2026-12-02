@@ -1,5 +1,7 @@
 import Cadre from './components/Cadre.jsx';
 import Accueil from './pages/Accueil.jsx';
+import Admin from './pages/Admin.jsx';
+import AdminJour from './pages/AdminJour.jsx';
 import Bientot from './pages/Bientot.jsx';
 import Bilan from './pages/Bilan.jsx';
 import Confidentialite from './pages/Confidentialite.jsx';
@@ -44,6 +46,14 @@ function choisirPage(route, carnet) {
       return ['bilan', sousPage ? <BilanForm key={sousPage} id={sousPage} /> : <Bilan />];
     case 'profil':
       return [null, <Profil />];
+    case 'admin': {
+      const numero = Number(chemin.split('/')[2]);
+      if (sousPage === 'jour' && Number.isInteger(numero) && numero >= 1 && numero <= 31) {
+        return [null, <AdminJour key={numero} numero={numero} />];
+      }
+      if (!sousPage) return [null, <Admin />];
+      break;
+    }
     case 'confidentialite':
       return [null, <Confidentialite />];
     default:

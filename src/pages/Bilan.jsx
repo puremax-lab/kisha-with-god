@@ -31,7 +31,7 @@ export default function Bilan({ aujourdhui = new Date() }) {
         <h2 id="titre-depart" className="carte-jour-date">Mon point de départ</h2>
         {premiereReponse ? (
           <>
-            <p className="citation">« {premiereReponse.length > 140 ? `${premiereReponse.slice(0, 140).trimEnd()}…` : premiereReponse} »</p>
+            <p className="citation">«&nbsp;{premiereReponse.length > 140 ? `${premiereReponse.slice(0, 140).trimEnd()}…` : premiereReponse}&nbsp;»</p>
             <a href="#/bilan/initial" className="lien">Relire et compléter mes réponses</a>
           </>
         ) : (

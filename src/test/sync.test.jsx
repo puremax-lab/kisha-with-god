@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Profil from '../pages/Profil.jsx';
 import Jour from '../pages/Jour.jsx';
@@ -144,6 +144,17 @@ describe('profile page', () => {
     await userEvent.type(screen.getByLabelText('Mot de passe'), 'faux');
     await userEvent.click(screen.getAllByRole('button', { name: 'Me connecter' }).at(-1));
     expect(screen.getByRole('alert')).toHaveTextContent('E-mail ou mot de passe incorrect.');
+    expect(window.location.hash).toBe('');
+  });
+
+  it('opens the home page after signing in', async () => {
+    window.location.hash = '#/profil';
+    demarrerSynchro(fauxSupabase());
+    render(<Profil />);
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), 'a@example.com');
+    await userEvent.type(screen.getByLabelText('Mot de passe'), 'bon-mot-de-passe');
+    await userEvent.click(screen.getAllByRole('button', { name: 'Me connecter' }).at(-1));
+    expect(window.location.hash).toBe('#/');
   });
 
   it('shows the space, saves on demand, and empties the phone on sign-out', async () => {
@@ -180,7 +191,7 @@ describe('profile page', () => {
     ecrireReponse(1, 'a', 'Test A'); // the automatic save has not run yet
     render(<Profil />);
     await userEvent.click(screen.getByRole('button', { name: 'Me déconnecter' }));
-    expect(client.lignes.get('reponses:1').valeur).toEqual({ a: 'Test A' });
+    await waitFor(() => expect(client.lignes.get('reponses:1')?.valeur).toEqual({ a: 'Test A' }));
   });
 
   it('deletes the account after confirmation', async () => {

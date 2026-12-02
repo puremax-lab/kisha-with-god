@@ -1,5 +1,6 @@
 import lectrice from '../assets/lectrice.png';
-import { JOURS_PROGRAMME, PROGRAMME } from '../data/programme.js';
+import { PROGRAMME } from '../data/programme.js';
+import { useJours } from '../lib/contenu.js';
 import { dateLongue, jourDuProgramme } from '../lib/dates.js';
 
 const PERIMETRE = 2 * Math.PI * 24;
@@ -20,7 +21,7 @@ function Anneau({ faits }) {
 }
 
 export default function Accueil({ faits = 0, departFait = true, aujourdhui = new Date() }) {
-  const jour = JOURS_PROGRAMME[jourDuProgramme(aujourdhui) - 1];
+  const jour = useJours()[jourDuProgramme(aujourdhui) - 1];
   return (
     <>
       <section className="accueil-haut">
@@ -36,7 +37,7 @@ export default function Accueil({ faits = 0, departFait = true, aujourdhui = new
           className="accueil-illustration" width="150" height="250" />
       </section>
 
-      <p className="accroche">« Et si on n'attendait pas 2027 pour grandir dans notre relation avec Dieu ? »</p>
+      <p className="accroche">«&nbsp;Et si on n'attendait pas 2027 pour grandir dans notre relation avec Dieu&nbsp;?&nbsp;»</p>
 
       <section className="carte carte-parcours">
         <Anneau faits={faits} />

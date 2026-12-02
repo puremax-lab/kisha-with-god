@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { JOURS_PROGRAMME, SEMAINES } from '../data/programme.js';
+import { SEMAINES } from '../data/programme.js';
+import { useJours } from '../lib/contenu.js';
 import { jourDuProgramme } from '../lib/dates.js';
 import { statutJour, useCarnet } from '../lib/carnet.js';
 
@@ -27,7 +28,7 @@ export default function Programme({ aujourdhui = new Date() }) {
   const [semaine, setSemaine] = useState(() =>
     SEMAINES.findIndex((s) => numeroAujourdhui >= s.debut && numeroAujourdhui <= s.fin));
   const { debut, fin } = SEMAINES[semaine];
-  const jours = JOURS_PROGRAMME.filter((j) => j.numero >= debut && j.numero <= fin);
+  const jours = useJours().filter((j) => j.numero >= debut && j.numero <= fin);
 
   return (
     <>

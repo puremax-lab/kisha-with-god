@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { exporterCarnet, useCarnet } from '../lib/carnet.js';
+import { useAdmin } from '../lib/admin.js';
 import {
   changerMotDePasse, creerCompte, demanderNouveauMotDePasse, seConnecter, seDeconnecter,
   supprimerCompte, synchroniser, useCompte,
@@ -71,10 +72,14 @@ function Connexion() {
     setMessage(null);
     setAttente(true);
     try {
-      if (mode === 'connexion') await seConnecter(email, mdp);
+      if (mode === 'connexion') {
+        await seConnecter(email, mdp);
+        window.location.hash = '#/'; // home shows today's day
+      }
       if (mode === 'inscription') {
         const aConfirmer = await creerCompte(email, mdp);
         if (aConfirmer) setMessage({ ok: true, texte: 'Presque fini : ouvre le lien reçu par e-mail pour activer ton espace.' });
+        else window.location.hash = '#/';
       }
       if (mode === 'oubli') {
         await demanderNouveauMotDePasse(email);
@@ -150,6 +155,7 @@ function Connexion() {
 
 function MonEspace({ compte }) {
   const carnet = useCarnet();
+  const admin = useAdmin();
   const [erreur, setErreur] = useState(null);
   const [nonEnvoye, setNonEnvoye] = useState(false);
 
@@ -175,6 +181,12 @@ function MonEspace({ compte }) {
 
   return (
     <>
+      {admin === 'ok' && (
+        <a href="#/admin" className="carte invitation espace-bas">
+          <b>Espace admin</b>
+          <span className="discret">Écrire et publier les 31 jours du programme.</span>
+        </a>
+      )}
       <section className="carte">
         <h2 className="titre-carte">Mon espace</h2>
         <p className="discret">Connecté·e avec <b>{compte.session.user.email}</b></p>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { JOURS_PROGRAMME } from '../data/programme.js';
+import { useJours } from '../lib/contenu.js';
 import { dateLongue } from '../lib/dates.js';
 import { basculerFait, ecrireReponse, useCarnet } from '../lib/carnet.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
@@ -31,14 +31,20 @@ function Champ({ id, label, valeur, onChange, placeholder = 'Écris ici, rien n\
   );
 }
 
-export default function Jour({ numero }) {
+/**
+ * A day sheet. With `apercu` (a day being written in the admin space), it
+ * shows that content instead, and nothing typed in it is saved.
+ */
+export default function Jour({ numero, apercu = null }) {
   const carnet = useCarnet();
   const [modifie, setModifie] = useState(false);
-  const jour = JOURS_PROGRAMME[numero - 1];
-  const reponses = carnet.reponses[numero] || {};
+  const jours = useJours();
+  const jour = apercu || jours[numero - 1];
+  const reponses = apercu ? {} : carnet.reponses[numero] || {};
   const termine = carnet.faits.includes(numero);
 
   const ecrire = (cle, valeur) => {
+    if (apercu) return;
     ecrireReponse(numero, cle, valeur);
     setModifie(true);
   };
@@ -47,14 +53,18 @@ export default function Jour({ numero }) {
 
   return (
     <article className="fiche">
-      <div className="fiche-haut">
-        <a href="#/programme" className="retour" aria-label="Retour au programme">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        </a>
-        <span className="fiche-numero">Day {String(numero).padStart(2, '0')} / 31</span>
-        <EtatSauvegarde modifie={modifie} />
-      </div>
+      {apercu ? (
+        <p className="avertissement">Aperçu : c'est ce que verront les participants. Rien de ce que tu tapes ici n'est enregistré.</p>
+      ) : (
+        <div className="fiche-haut">
+          <a href="#/programme" className="retour" aria-label="Retour au programme">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </a>
+          <span className="fiche-numero">Day {String(numero).padStart(2, '0')} / 31</span>
+          <EtatSauvegarde modifie={modifie} />
+        </div>
+      )}
 
       <p className="discret fiche-date">{dateLongue(jour.date)} · {jour.pilier.name}</p>
       <h1 className="titre-fiche">{jour.titre}</h1>
@@ -91,7 +101,7 @@ export default function Jour({ numero }) {
         </Etape>
       </div>
 
-      <div className="fiche-bas">
+      {!apercu && <div className="fiche-bas">
         {numero > 1
           ? <a href={`#/jour/${numero - 1}`} className="fleche" aria-label={`Jour ${numero - 1}`}>←</a>
           : <span className="fleche vide" aria-hidden="true" />}
@@ -102,8 +112,8 @@ export default function Jour({ numero }) {
         {numero < 31
           ? <a href={`#/jour/${numero + 1}`} className="fleche" aria-label={`Jour ${numero + 1}`}>→</a>
           : <span className="fleche vide" aria-hidden="true" />}
-      </div>
-      {termine && <p className="discret centre">Tu peux revenir modifier tes réponses quand tu veux. Touche le bouton pour rouvrir la journée.</p>}
+      </div>}
+      {termine && !apercu && <p className="discret centre">Tu peux revenir modifier tes réponses quand tu veux. Touche le bouton pour rouvrir la journée.</p>}
     </article>
   );
 }

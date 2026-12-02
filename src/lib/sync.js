@@ -28,7 +28,9 @@ export function planifier(carnet, distants) {
   for (const cle of clesDuCarnet(carnet)) {
     if (enLigne.has(cle) || supprimes.has(cle)) continue;
     const local = carnet.meta[cle] || 0;
-    if (carnet.derniereSynchro === 0 || local > carnet.derniereSynchro) aPousser.push(cle);
+    // ">=": a change made in the same millisecond as the last sync began may
+    // have been missed by it; sending it twice is harmless, dropping it is not.
+    if (carnet.derniereSynchro === 0 || local >= carnet.derniereSynchro) aPousser.push(cle);
     else aRetirer.push(cle);
   }
   return { aAppliquer, aPousser, aRetirer };
