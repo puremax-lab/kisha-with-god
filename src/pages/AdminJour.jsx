@@ -138,9 +138,9 @@ function Editeur({ numero }) {
         + Ajouter une question
       </button>
 
-      <Champ id="a-action" label="Action concrète" valeur={form.action} long onChange={(v) => changer('action', v)} />
-      <Champ id="a-priere" label="Sujet de prière" valeur={form.priere} long onChange={(v) => changer('priere', v)} />
-      <Champ id="a-soir" label="Question du soir" valeur={form.soir} long onChange={(v) => changer('soir', v)} />
+      <Champ id="a-action" label="Mettre en pratique" valeur={form.action} long onChange={(v) => changer('action', v)} />
+      <Champ id="a-priere" label="Prière" valeur={form.priere} long onChange={(v) => changer('priere', v)} />
+      <Champ id="a-soir" label="Question du journal" valeur={form.soir} long onChange={(v) => changer('soir', v)} />
 
       <div className="barre-admin">
         <p className={message && !message.ok ? 'message erreur' : 'message'} role="status">

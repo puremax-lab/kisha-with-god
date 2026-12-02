@@ -5,3 +5,5 @@ dist/
 !.env.example
 .claude/
 maquettes/
+# Private documents for Kisha (not published)
+prive/
