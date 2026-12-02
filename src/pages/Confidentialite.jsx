@@ -1,14 +1,13 @@
-// Privacy policy. DRAFT: the brief asks the site owner (Kisha) to define the
-// legal basis, retention and contact before launch. Placeholders in
-// [brackets] are to be completed and validated by her.
+import { CONTACT_EMAIL } from '../config.js';
+
+// Privacy policy, with the contact and retention chosen by the site owner.
 export default function Confidentialite() {
   return (
     <article className="texte-long">
       <h1 className="titre-page">Confidentialité</h1>
-      <p className="avertissement">Brouillon à valider avant l'ouverture des comptes.</p>
 
       <h2>Qui est responsable de tes données ?</h2>
-      <p>Kisha with God, [nom et adresse e-mail de contact à compléter].</p>
+      <p>Kisha with God (Kisha), joignable à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
       <h2>Ce qui est conservé</h2>
       <ul>
@@ -36,12 +35,12 @@ export default function Confidentialite() {
       </p>
 
       <h2>Combien de temps</h2>
-      <p>Tant que ton espace existe. [Durée de conservation à confirmer, par exemple suppression des espaces inactifs après un délai.]</p>
+      <p>Tant que ton espace existe. Tu peux le supprimer à tout moment depuis «&nbsp;Mon profil&nbsp;» : tout ce que tu as écrit est alors effacé.</p>
 
       <h2>Tes droits</h2>
       <p>
         Depuis «&nbsp;Mon profil&nbsp;», tu peux exporter toutes tes données et supprimer ton espace : tout est alors effacé.
-        Pour toute autre demande : [adresse e-mail de contact].
+        Pour toute autre demande : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
       <p><a href="#/profil" className="lien">Retour à mon profil</a></p>
     </article>
