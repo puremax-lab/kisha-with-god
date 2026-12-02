@@ -8,7 +8,7 @@ import { supabase as clientParDefaut } from './supabase.js';
  * of the published days is kept on the phone, so the programme also opens
  * offline.
  */
-export const PROGRAMME_ID = 'decembre-2026';
+const PROGRAMME_ID = 'decembre-2026';
 const CACHE = 'kwg-jours-v1';
 const COLONNES = 'numero, pilier, titre, passage, questions, action, priere, soir, publie, maj';
 
@@ -64,7 +64,7 @@ export function useJours() {
 }
 
 /** Fetches the published days (anyone can read them). */
-export async function chargerJoursPublies() {
+async function chargerJoursPublies() {
   if (!client) return;
   const { data, error } = await client.from('jours').select(COLONNES).eq('programme', PROGRAMME_ID).eq('publie', true);
   if (!error && data) poserPublies(data);

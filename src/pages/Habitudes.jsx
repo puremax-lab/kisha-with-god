@@ -15,7 +15,7 @@ function lundi(date) {
  * Days practised out of the days that have passed in December since the
  * habit was switched on. A missed day never resets anything.
  */
-export function statsDuMois(carnet, habitude, aujourdhui) {
+function statsDuMois(carnet, habitude, aujourdhui) {
   const debutMois = new Date(PROGRAMME.year, PROGRAMME.month, 1);
   const finMois = new Date(PROGRAMME.year, PROGRAMME.month, 31);
   const debut = new Date(Math.max(debutMois, depuisISO(habitude.depuis)));

@@ -1,4 +1,4 @@
-import lectrice from '../assets/lectrice.png';
+import lectrice from '../assets/lectrice.webp';
 import Passage from '../components/Passage.jsx';
 import EcranAccueil from '../components/EcranAccueil.jsx';
 import GuideRapide from '../components/GuideRapide.jsx';

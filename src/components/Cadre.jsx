@@ -1,9 +1,9 @@
 import Icone from './Icone.jsx';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import { GUIDE_PDF, INSTAGRAM_URL } from '../config.js';
 import { effacerAvis, useCompte } from '../lib/sync.js';
 
-export const ONGLETS = [
+const ONGLETS = [
   { route: 'accueil', libelle: 'Accueil' },
   { route: 'programme', libelle: 'Programme' },
   { route: 'journal', libelle: 'Journal' },

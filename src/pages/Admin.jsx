@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { JOURS_PROGRAMME } from '../data/programme.js';
 import { chargerJoursAdmin } from '../lib/contenu.js';
 import { useAdmin } from '../lib/admin.js';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 
 const ABREGES = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
 

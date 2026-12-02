@@ -4,7 +4,7 @@ import { dateComplete, dateISO, depuisISO, majuscule } from '../lib/dates.js';
 import { useCarnet } from '../lib/carnet.js';
 import { typo } from '../lib/typo.js';
 
-// Suggested questions from the brief, never compulsory.
+// Suggested questions from the programme, never compulsory.
 export const PISTES = [
   'Qu\'ai-je sur le cœur ?',
   'Qu\'aimerais-je confier à Dieu ?',

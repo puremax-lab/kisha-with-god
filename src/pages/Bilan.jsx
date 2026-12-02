@@ -4,7 +4,7 @@ import { ajouterJours, dateISO, dateLongue, majuscule } from '../lib/dates.js';
 import { bilanCommence, ecrireBilan, useCarnet } from '../lib/carnet.js';
 
 /** Habits ticked from Monday to today. */
-export function cochesDeLaSemaine(carnet, aujourdhui) {
+function cochesDeLaSemaine(carnet, aujourdhui) {
   const decalage = (aujourdhui.getDay() + 6) % 7;
   let total = 0;
   for (let i = 0; i <= decalage; i += 1) {

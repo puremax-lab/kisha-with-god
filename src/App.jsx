@@ -1,8 +1,7 @@
+import { lazy, Suspense } from 'react';
 import Cadre from './components/Cadre.jsx';
 import Accueil from './pages/Accueil.jsx';
-import Admin from './pages/Admin.jsx';
-import AdminJour from './pages/AdminJour.jsx';
-import Bientot from './pages/Bientot.jsx';
+import Introuvable from './pages/Introuvable.jsx';
 import Bilan from './pages/Bilan.jsx';
 import Confidentialite from './pages/Confidentialite.jsx';
 import Profil from './pages/Profil.jsx';
@@ -16,6 +15,10 @@ import Programme from './pages/Programme.jsx';
 import { bilanCommence, useCarnet } from './lib/carnet.js';
 import { useAcces } from './lib/acces.js';
 import { useRoute } from './lib/route.js';
+
+// Only Kisha uses the admin space: participants never download it.
+const Admin = lazy(() => import('./pages/Admin.jsx'));
+const AdminJour = lazy(() => import('./pages/AdminJour.jsx'));
 
 // Tabs that hold what the participant writes: a space is needed to use them.
 const PERSONNELLES = ['journal', 'habitudes', 'bilan'];
@@ -68,7 +71,7 @@ function choisirPage(route, carnet, acces) {
       return [null, <Confidentialite />];
     default:
   }
-  return [null, <Bientot titre="Page introuvable" />];
+  return [null, <Introuvable />];
 }
 
 export default function App() {
@@ -76,5 +79,5 @@ export default function App() {
   const carnet = useCarnet();
   const acces = useAcces();
   const [onglet, page] = choisirPage(route, carnet, acces);
-  return <Cadre route={onglet}>{page}</Cadre>;
+  return <Cadre route={onglet}><Suspense fallback={null}>{page}</Suspense></Cadre>;
 }

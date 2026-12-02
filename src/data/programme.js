@@ -24,11 +24,11 @@ export const PILIERS = [
 ];
 
 // Weekly reviews happen on these days, the final review on the 31st.
-export const JOURS_BILAN = [6, 13, 20, 27];
-export const JOUR_BILAN_FINAL = 31;
+const JOURS_BILAN = [6, 13, 20, 27];
+const JOUR_BILAN_FINAL = 31;
 
 // Optional time apart (a distraction set aside, fasting only if health allows).
-export const JOURS_JEUNE = [4, 11, 18, 25, 31];
+const JOURS_JEUNE = [4, 11, 18, 25, 31];
 export const JEUNE = {
   titre: 'Un temps à part, facultatif',
   texte: 'Si tu le souhaites, mets une distraction de côté pour prier et méditer. Le jeûne alimentaire reste facultatif, uniquement si ta santé le permet.',

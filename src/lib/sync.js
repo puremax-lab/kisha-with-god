@@ -170,7 +170,7 @@ export async function verifierCode(email, code, type) {
  * (see supabase/emails/). Unlike the default PKCE link, it does not depend on
  * the browser the account was created in.
  */
-export async function traiterLienEmail() {
+async function traiterLienEmail() {
   const params = new URLSearchParams(window.location.search);
   const tokenHash = params.get('token_hash');
   const type = params.get('type');

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { installer, useInstallation } from '../lib/installation.js';
+import iconeApp from '../assets/icone-app.webp';
 
 const CLE = 'kwg-ecran-accueil-plus-tard';
 
@@ -30,7 +31,7 @@ export default function EcranAccueil() {
 
   return (
     <section className="carte ecran-accueil" aria-labelledby="titre-ecran-accueil">
-      <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width="52" height="52" className="ecran-accueil-icone" />
+      <img src={iconeApp} alt="" width="52" height="52" className="ecran-accueil-icone" />
       <div>
         <h2 id="titre-ecran-accueil" className="carte-titre">Garde l'app sur ton écran d'accueil</h2>
         {etat === 'bouton' && (

@@ -24,7 +24,7 @@ const QUESTIONS_OBJECTIFS = OBJECTIFS.flatMap((o) => [
 
 const PRIERE_DEPART = { id: 'priere', texte: 'Ma prière pour commencer' };
 
-export const QUESTIONS_SEMAINE = [
+const QUESTIONS_SEMAINE = [
   { id: 'dieu', texte: 'Qu\'ai-je découvert sur Dieu ?' },
   { id: 'moi', texte: 'Qu\'ai-je découvert sur moi-même ?' },
   { id: 'action', texte: 'Qu\'ai-je mis en pratique ?' },
@@ -34,7 +34,7 @@ export const QUESTIONS_SEMAINE = [
 ];
 
 // The final review first shows the three goals written at the start, then these.
-export const QUESTIONS_FINAL = [
+const QUESTIONS_FINAL = [
   { id: 'changements', texte: 'Qu\'est-ce qui a changé ?' },
   { id: 'voir-dieu', texte: 'Comment est-ce que je vois Dieu aujourd\'hui ?' },
   { id: 'habitudes', texte: 'Quelles habitudes m\'ont aidé ?' },
