@@ -1,6 +1,7 @@
 import Icone from './Icone.jsx';
 import logo from '../assets/logo.png';
 import { INSTAGRAM_URL } from '../config.js';
+import { effacerAvis, useCompte } from '../lib/sync.js';
 
 export const ONGLETS = [
   { route: 'accueil', libelle: 'Accueil' },
@@ -12,6 +13,7 @@ export const ONGLETS = [
 
 /** The frame shared by every tab: name and logo on top, Instagram link, tab bar. */
 export default function Cadre({ route, children }) {
+  const { avis } = useCompte();
   return (
     <div className="cadre">
       <header className="entete">
@@ -24,7 +26,15 @@ export default function Cadre({ route, children }) {
         </a>
       </header>
 
-      <main className="contenu">{children}</main>
+      <main className="contenu">
+        {avis === 'active' && (
+          <div className="carte carte-avis succes" role="status">
+            <p>Ton espace est activé. Bienvenue&nbsp;!</p>
+            <button type="button" className="lien-discret" onClick={effacerAvis}>Fermer</button>
+          </div>
+        )}
+        {children}
+      </main>
 
       <footer className="pied">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">

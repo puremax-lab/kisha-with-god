@@ -42,11 +42,17 @@ let etat = {
   session: null,
   statut: 'local', // 'local' | 'synchro' | 'ok' | 'hors-ligne' | 'erreur'
   recuperation: false, // arrived from a "reset my password" email
+  avis: null, // 'active' | 'lien-expire': result of a link opened from an email
 };
 const abonnes = new Set();
 function poser(modif) {
   etat = { ...etat, ...modif };
   abonnes.forEach((f) => f());
+}
+
+/** Current account state, outside React (tests, start-up code). */
+export function lireCompte() {
+  return etat;
 }
 
 export function useCompte() {
@@ -141,6 +147,52 @@ export async function demanderNouveauMotDePasse(email) {
   if (error) throw error;
 }
 
+/** Sends the confirmation email again (Supabase allows one per minute). */
+export async function renvoyerEmail(email) {
+  const { error } = await client.auth.resend({ type: 'signup', email, options: { emailRedirectTo: adresseDuSite() } });
+  if (error) throw error;
+}
+
+/**
+ * Checks the code written in the email. Works on any device, unlike the
+ * browser-bound PKCE link: the email can be read on a computer and the code
+ * typed on the phone. `type` is 'email' (new account) or 'recovery'.
+ */
+export async function verifierCode(email, code, type) {
+  const { error } = await client.auth.verifyOtp({ email, token: code.replace(/\s/g, ''), type });
+  if (error) throw error;
+  if (type === 'recovery') poser({ recuperation: true });
+}
+
+/**
+ * The links in our email templates carry a one-time "token_hash"
+ * (see supabase/emails/). Unlike the default PKCE link, it does not depend on
+ * the browser the account was created in.
+ */
+export async function traiterLienEmail() {
+  const params = new URLSearchParams(window.location.search);
+  const tokenHash = params.get('token_hash');
+  const type = params.get('type');
+  if (!client || !tokenHash || !type) return;
+  // The token can only be used once: remove it from the address right away.
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
+  const { error } = await client.auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) {
+    poser({ avis: 'lien-expire' });
+    window.location.hash = '#/profil';
+  } else if (type === 'recovery') {
+    poser({ recuperation: true });
+    window.location.hash = '#/profil';
+  } else {
+    poser({ avis: 'active' });
+    window.location.hash = '#/';
+  }
+}
+
+export function effacerAvis() {
+  poser({ avis: null });
+}
+
 export async function changerMotDePasse(motDePasse) {
   const { error } = await client.auth.updateUser({ password: motDePasse });
   if (error) throw error;
@@ -177,7 +229,7 @@ export async function supprimerCompte() {
 export function demarrerSynchro(c = clientParDefaut) {
   client = c;
   // Supabase sends the existing session right away (INITIAL_SESSION).
-  poser({ disponible: Boolean(c), session: null, statut: 'local', recuperation: false });
+  poser({ disponible: Boolean(c), session: null, statut: 'local', recuperation: false, avis: null });
   if (!c) return () => {};
   const { data } = c.auth.onAuthStateChange((evenement, session) => {
     poser({
@@ -193,6 +245,7 @@ export function demarrerSynchro(c = clientParDefaut) {
   const arreterChangements = surChangement(programmer);
   const enLigne = () => synchroniser();
   window.addEventListener('online', enLigne);
+  traiterLienEmail();
   return () => {
     data.subscription.unsubscribe();
     arreterChangements();

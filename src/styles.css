@@ -370,3 +370,22 @@ button.bouton-principal { width: 100%; border: none; cursor: pointer; font-famil
   font: 500 11px var(--texte); color: var(--brun-doux); text-decoration: none;
 }
 .onglet.actif { background: var(--sable); color: var(--espresso); font-weight: 700; }
+
+/* ---- Sign-in: "check your inbox" screen ---- */
+.ligne-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lien-discret { padding: 4px 0; background: none; border: none; cursor: pointer; font: 500 13px var(--texte); color: var(--caramel-fonce); text-decoration: underline; }
+.boite-mail { margin-top: 8px; padding: 22px 20px; background: var(--sable); border-color: var(--beige-dore); }
+.boite-mail p { margin: 8px 0 0; line-height: 1.5; }
+.titre-boite { margin: 0; font: 600 30px/1.1 var(--titre); color: var(--espresso); }
+.etapes-mail { margin: 14px 0 0; padding-left: 22px; line-height: 1.5; }
+.etapes-mail li + li { margin-top: 8px; }
+.etapes-mail li::marker { font-weight: 700; color: var(--caramel-fonce); }
+.ligne-code { display: flex; gap: 8px; margin-top: 6px; }
+.champ-code { flex: 1; min-width: 0; font-size: 20px; letter-spacing: 0.2em; text-align: center; background: var(--papier); }
+.ligne-code .bouton-principal { width: auto; padding: 0 20px; }
+.actions-boite { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
+.actions-boite .lien:disabled { opacity: 0.55; cursor: default; text-decoration: none; }
+.carte-avis { background: var(--sable); }
+.carte-avis p { margin: 0; }
+.carte-avis.succes { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.actions-boite .lien { margin-top: 0; }

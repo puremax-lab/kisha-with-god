@@ -1,0 +1,25 @@
+<!-- Supabase → Authentication → Emails → "Confirm signup".
+     Subject: Active ton espace Kisha with God
+     The link carries a token_hash, so it works on any device (see src/lib/sync.js). -->
+<div style="background:#FAF8E9;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#38271E">
+  <div style="max-width:480px;margin:0 auto;background:#FFFDF6;border:1px solid #F1E4CF;border-radius:18px;padding:28px 24px">
+    <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:20px">Kisha with God</p>
+    <h1 style="margin:18px 0 0;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2">Bienvenue&nbsp;!</h1>
+    <p style="margin:14px 0 0;font-size:15px;line-height:1.55">
+      Il reste une seule étape pour activer ton espace et retrouver tes réponses sur tous tes appareils.
+    </p>
+    <p style="margin:24px 0 0">
+      <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email"
+        style="display:inline-block;background:#38271E;color:#FAF8E9;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 26px;border-radius:24px">
+        Activer mon espace
+      </a>
+    </p>
+    <p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:#6B5647">
+      Tu lis cet e-mail sur un autre appareil&nbsp;? Tape ce code dans l'application&nbsp;:
+    </p>
+    <p style="margin:8px 0 0;font-size:26px;letter-spacing:6px;font-weight:bold;color:#7A4E2D">{{ .Token }}</p>
+    <p style="margin:24px 0 0;font-size:12px;line-height:1.5;color:#6B5647">
+      Le lien et le code sont valables une heure. Si tu n'as pas créé d'espace, ignore simplement cet e-mail.
+    </p>
+  </div>
+</div>

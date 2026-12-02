@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { exporterCarnet, useCarnet } from '../lib/carnet.js';
 import { useAdmin } from '../lib/admin.js';
 import {
-  changerMotDePasse, creerCompte, demanderNouveauMotDePasse, seConnecter, seDeconnecter,
-  supprimerCompte, synchroniser, useCompte,
+  changerMotDePasse, creerCompte, demanderNouveauMotDePasse, effacerAvis, renvoyerEmail, seConnecter,
+  seDeconnecter, supprimerCompte, synchroniser, useCompte, verifierCode,
 } from '../lib/sync.js';
 
 const STATUTS = {
@@ -18,9 +18,11 @@ const STATUTS = {
 function traduire(erreur) {
   const m = (erreur && erreur.message) || '';
   if (/invalid login credentials/i.test(m)) return 'E-mail ou mot de passe incorrect.';
-  if (/email not confirmed/i.test(m)) return 'Confirme d\'abord ton adresse avec le lien reçu par e-mail.';
+  if (/email not confirmed/i.test(m)) return 'Ton espace n\'est pas encore activé : ouvre l\'e-mail reçu, ou demande-en un nouveau ci-dessous.';
   if (/already registered|already exists/i.test(m)) return 'Un espace existe déjà avec cette adresse : connecte-toi.';
   if (/password should be at least|weak password/i.test(m)) return 'Choisis un mot de passe plus long (8 caractères minimum).';
+  if (/expired or is invalid|otp/i.test(m)) return 'Ce code n\'est pas valable : vérifie-le, ou demande un nouvel e-mail.';
+  if (/security purposes|after \d+ seconds/i.test(m)) return 'Attends une minute avant de redemander un e-mail.';
   if (/rate limit|too many/i.test(m)) return 'Trop d\'essais d\'un coup : attends quelques minutes.';
   if (/fetch|network/i.test(m)) return 'Pas de connexion internet pour le moment.';
   return 'Une erreur est survenue. Réessaie dans un instant.';
@@ -35,6 +37,36 @@ function telecharger(carnet) {
   URL.revokeObjectURL(lien.href);
 }
 
+// Kept for this tab, so the screen is still there after a look at the mail app.
+const CLE_BOITE = 'kwg-boite-mail';
+function lireBoite() {
+  try { return JSON.parse(sessionStorage.getItem(CLE_BOITE)); } catch { return null; }
+}
+function garderBoite(boite) {
+  try {
+    if (boite) sessionStorage.setItem(CLE_BOITE, JSON.stringify(boite));
+    else sessionStorage.removeItem(CLE_BOITE);
+  } catch { /* private browsing: the screen just won't survive a reload */ }
+}
+
+function ChampMotDePasse({ id, libelle, nouveau, value, onChange }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <>
+      <div className="ligne-label espace-haut">
+        <label htmlFor={id} className="champ-label">{libelle}</label>
+        <button type="button" className="lien-discret" aria-controls={id} aria-pressed={visible}
+          onClick={() => setVisible(!visible)}>
+          {visible ? 'Masquer' : 'Afficher'}
+        </button>
+      </div>
+      <input id={id} type={visible ? 'text' : 'password'} className="champ-cadre" required
+        minLength={nouveau ? 8 : undefined} autoComplete={nouveau ? 'new-password' : 'current-password'}
+        value={value} onChange={(e) => onChange(e.target.value)} />
+    </>
+  );
+}
+
 function NouveauMotDePasse() {
   const [mdp, setMdp] = useState('');
   const [message, setMessage] = useState(null);
@@ -42,20 +74,93 @@ function NouveauMotDePasse() {
     e.preventDefault();
     try {
       await changerMotDePasse(mdp);
-      setMessage({ ok: true, texte: 'Ton mot de passe a été changé.' });
+      window.location.hash = '#/';
     } catch (err) {
-      setMessage({ ok: false, texte: traduire(err) });
+      setMessage(traduire(err));
     }
   };
   return (
     <form className="carte espace-haut" onSubmit={valider}>
       <h2 className="titre-carte">Choisis un nouveau mot de passe</h2>
-      <label htmlFor="nouveau-mdp" className="champ-label">Nouveau mot de passe (8 caractères minimum)</label>
-      <input id="nouveau-mdp" type="password" className="champ-cadre" autoComplete="new-password" minLength={8} required
-        value={mdp} onChange={(e) => setMdp(e.target.value)} />
+      <ChampMotDePasse id="nouveau-mdp" libelle="Nouveau mot de passe (8 caractères minimum)" nouveau
+        value={mdp} onChange={setMdp} />
       <button type="submit" className="bouton-principal centre-contenu espace-haut">Changer mon mot de passe</button>
-      {message && <p className={message.ok ? 'message' : 'message erreur'} role="alert">{message.texte}</p>}
+      {message && <p className="message erreur" role="alert">{message}</p>}
     </form>
+  );
+}
+
+/** Shown right after an email is sent: what to do next, in big. */
+function VerifieTaBoite({ boite, retour }) {
+  const [code, setCode] = useState('');
+  const [message, setMessage] = useState(null);
+  const [occupe, setOccupe] = useState(false);
+  const [pause, setPause] = useState(0); // seconds before another email can be sent
+  const inscription = boite.type === 'email';
+
+  useEffect(() => {
+    if (!pause) return undefined;
+    const minuterie = setTimeout(() => setPause(pause - 1), 1000);
+    return () => clearTimeout(minuterie);
+  }, [pause]);
+
+  const valider = async (e) => {
+    e.preventDefault();
+    setMessage(null);
+    setOccupe(true);
+    try {
+      await verifierCode(boite.email, code, boite.type);
+      garderBoite(null);
+      // A new account goes home; a password reset continues on this page.
+      if (inscription) window.location.hash = '#/';
+    } catch (err) {
+      setMessage({ ok: false, texte: traduire(err) });
+    } finally {
+      setOccupe(false);
+    }
+  };
+
+  const renvoyer = async () => {
+    setMessage(null);
+    try {
+      if (inscription) await renvoyerEmail(boite.email);
+      else await demanderNouveauMotDePasse(boite.email);
+      setPause(60);
+      setMessage({ ok: true, texte: 'C\'est renvoyé : regarde à nouveau ta boîte mail.' });
+    } catch (err) {
+      setMessage({ ok: false, texte: traduire(err) });
+    }
+  };
+
+  return (
+    <section className="carte boite-mail" aria-labelledby="titre-boite">
+      <h2 id="titre-boite" className="titre-boite">Vérifie ta boîte mail</h2>
+      <p>
+        Un e-mail vient de partir à <b>{boite.email}</b>
+        {inscription ? ' pour activer ton espace.' : ' pour choisir un nouveau mot de passe.'}
+      </p>
+      <ol className="etapes-mail">
+        <li>Ouvre l'e-mail de <b>Kisha with God</b>. Pas reçu d'ici une minute ? Regarde dans les spams ou l'onglet Promotions.</li>
+        <li>Appuie sur le bouton de l'e-mail : il t'ouvre directement ton espace.</li>
+      </ol>
+      <form onSubmit={valider} className="espace-haut">
+        <label htmlFor="code" className="champ-label">
+          Tu lis tes e-mails sur un autre appareil ? Tape ici le code écrit dans l'e-mail :
+        </label>
+        <div className="ligne-code">
+          <input id="code" className="champ-cadre champ-code" inputMode="numeric" autoComplete="one-time-code"
+            maxLength={12} required value={code} onChange={(e) => setCode(e.target.value)} />
+          <button type="submit" className="bouton-principal" disabled={occupe}>{occupe ? 'Un instant…' : 'Valider'}</button>
+        </div>
+      </form>
+      {message && <p className={message.ok ? 'message' : 'message erreur'} role={message.ok ? 'status' : 'alert'}>{message.texte}</p>}
+      <div className="actions-boite">
+        <button type="button" className="lien" disabled={pause > 0} onClick={renvoyer}>
+          {pause > 0 ? `Renvoyer l'e-mail (dans ${pause} s)` : 'Renvoyer l\'e-mail'}
+        </button>
+        <button type="button" className="lien" onClick={retour}>Changer d'adresse e-mail</button>
+      </div>
+    </section>
   );
 }
 
@@ -65,12 +170,21 @@ function Connexion() {
   const [mdp, setMdp] = useState('');
   const [accord, setAccord] = useState(false);
   const [message, setMessage] = useState(null);
-  const [attente, setAttente] = useState(false);
+  const [occupe, setOccupe] = useState(false);
+  const [boite, setBoite] = useState(lireBoite); // an email was sent: { email, type }
+  const [nonActive, setNonActive] = useState(false);
+
+  const attendreEmail = (type) => {
+    const nouvelle = { email: email.trim(), type };
+    garderBoite(nouvelle);
+    setBoite(nouvelle);
+  };
 
   const envoyer = async (e) => {
     e.preventDefault();
     setMessage(null);
-    setAttente(true);
+    setNonActive(false);
+    setOccupe(true);
     try {
       if (mode === 'connexion') {
         await seConnecter(email, mdp);
@@ -78,19 +192,33 @@ function Connexion() {
       }
       if (mode === 'inscription') {
         const aConfirmer = await creerCompte(email, mdp);
-        if (aConfirmer) setMessage({ ok: true, texte: 'Presque fini : ouvre le lien reçu par e-mail pour activer ton espace.' });
+        if (aConfirmer) attendreEmail('email');
         else window.location.hash = '#/';
       }
       if (mode === 'oubli') {
         await demanderNouveauMotDePasse(email);
-        setMessage({ ok: true, texte: 'Si un espace existe avec cette adresse, tu vas recevoir un lien pour choisir un nouveau mot de passe.' });
+        attendreEmail('recovery');
       }
     } catch (err) {
+      if (/email not confirmed/i.test(err?.message || '')) setNonActive(true);
       setMessage({ ok: false, texte: traduire(err) });
     } finally {
-      setAttente(false);
+      setOccupe(false);
     }
   };
+
+  const activerMaintenant = async () => {
+    try {
+      await renvoyerEmail(email);
+      attendreEmail('email');
+    } catch (err) {
+      setMessage({ ok: false, texte: traduire(err) });
+    }
+  };
+
+  if (boite) {
+    return <VerifieTaBoite boite={boite} retour={() => { garderBoite(null); setBoite(null); }} />;
+  }
 
   const onglet = (cle, libelle) => (
     <button type="button" aria-pressed={mode === cle} onClick={() => { setMode(cle); setMessage(null); }}>{libelle}</button>
@@ -109,18 +237,16 @@ function Connexion() {
         <h2 className="titre-carte">
           {mode === 'connexion' ? 'Me connecter' : mode === 'inscription' ? 'Créer mon espace' : 'Mot de passe oublié'}
         </h2>
+        {mode === 'oubli' && (
+          <p className="discret">Indique ton adresse : tu recevras un e-mail pour choisir un nouveau mot de passe.</p>
+        )}
         <label htmlFor="email" className="champ-label">Adresse e-mail</label>
         <input id="email" type="email" className="champ-cadre" autoComplete="email" required
           value={email} onChange={(e) => setEmail(e.target.value)} />
         {mode !== 'oubli' && (
-          <>
-            <label htmlFor="mdp" className="champ-label espace-haut">
-              Mot de passe{mode === 'inscription' ? ' (8 caractères minimum)' : ''}
-            </label>
-            <input id="mdp" type="password" className="champ-cadre" required minLength={mode === 'inscription' ? 8 : undefined}
-              autoComplete={mode === 'inscription' ? 'new-password' : 'current-password'}
-              value={mdp} onChange={(e) => setMdp(e.target.value)} />
-          </>
+          <ChampMotDePasse id="mdp" nouveau={mode === 'inscription'}
+            libelle={`Mot de passe${mode === 'inscription' ? ' (8 caractères minimum)' : ''}`}
+            value={mdp} onChange={setMdp} />
         )}
         {mode === 'inscription' && (
           <>
@@ -136,10 +262,13 @@ function Connexion() {
           </>
         )}
         <button type="submit" className="bouton-principal centre-contenu espace-haut"
-          disabled={attente || (mode === 'inscription' && !accord)}>
-          {attente ? 'Un instant…' : mode === 'connexion' ? 'Me connecter' : mode === 'inscription' ? 'Créer mon espace' : 'Recevoir le lien'}
+          disabled={occupe || (mode === 'inscription' && !accord)}>
+          {occupe ? 'Un instant…' : mode === 'connexion' ? 'Me connecter' : mode === 'inscription' ? 'Créer mon espace' : 'Recevoir l\'e-mail'}
         </button>
         {message && <p className={message.ok ? 'message' : 'message erreur'} role={message.ok ? 'status' : 'alert'}>{message.texte}</p>}
+        {nonActive && (
+          <button type="button" className="lien" onClick={activerMaintenant}>Recevoir un nouvel e-mail d'activation</button>
+        )}
         {mode === 'connexion' && (
           <button type="button" className="lien espace-haut" onClick={() => { setMode('oubli'); setMessage(null); }}>
             Mot de passe oublié ?
@@ -229,6 +358,12 @@ export default function Profil() {
   return (
     <>
       <h1 className="titre-page">Mon profil</h1>
+      {compte.avis === 'lien-expire' && (
+        <div className="carte carte-avis espace-bas" role="alert">
+          <p>Ce lien n'est plus valable : il a déjà servi ou il a expiré. Connecte-toi, ou demande un nouvel e-mail.</p>
+          <button type="button" className="lien" onClick={effacerAvis}>Fermer</button>
+        </div>
+      )}
       {!compte.disponible && (
         <>
           <p className="discret">Les comptes ne sont pas encore activés : tes réponses restent sur ce téléphone.</p>

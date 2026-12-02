@@ -6,7 +6,7 @@ import Jour from '../pages/Jour.jsx';
 import {
   ecrireReponse, enregistrerEntree, lireCarnet, rechargerCarnet, supprimerEntree,
 } from '../lib/carnet.js';
-import { demarrerSynchro, planifier, synchroniser } from '../lib/sync.js';
+import { demarrerSynchro, lireCompte, planifier, synchroniser } from '../lib/sync.js';
 
 /** An in-memory stand-in for Supabase: one user's rows, as RLS would return them. */
 function fauxSupabase(lignesInitiales = []) {
@@ -22,6 +22,8 @@ function fauxSupabase(lignesInitiales = []) {
       signOut: vi.fn(async () => ({ error: null })),
       resetPasswordForEmail: vi.fn(async () => ({ error: null })),
       updateUser: vi.fn(async () => ({ error: null })),
+      verifyOtp: vi.fn(async () => ({ error: null })),
+      resend: vi.fn(async () => ({ error: null })),
     },
     from: () => ({
       select: async () => ({ data: [...lignes.values()].map(({ cle, valeur, maj }) => ({ cle, valeur, maj })), error: null }),
@@ -43,6 +45,7 @@ async function connecter(client, session = SESSION) {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   rechargerCarnet();
   demarrerSynchro(fauxSupabase());
 });
@@ -132,7 +135,7 @@ describe('profile page', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /J'accepte/ }));
     await userEvent.click(creer);
     expect(client.auth.signUp).toHaveBeenCalledWith(expect.objectContaining({ email: 'nouveau@example.com', password: 'un-mot-de-passe' }));
-    expect(screen.getByRole('status')).toHaveTextContent('ouvre le lien reçu par e-mail');
+    expect(screen.getByRole('heading', { name: 'Vérifie ta boîte mail' })).toBeInTheDocument();
   });
 
   it('explains a wrong password in French', async () => {
@@ -212,5 +215,75 @@ describe('save indicator', () => {
     render(<Jour numero={1} />);
     expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Enregistré ✓');
+  });
+});
+
+describe('emails: confirming an account and resetting a password', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('shows a clear "check your inbox" screen and accepts the code from the email', async () => {
+    const client = fauxSupabase();
+    demarrerSynchro(client);
+    render(<Profil />);
+    await userEvent.click(screen.getAllByRole('button', { name: 'Créer mon espace' })[0]);
+    await userEvent.type(screen.getByLabelText('Adresse e-mail'), 'nouvelle@example.com');
+    await userEvent.type(screen.getByLabelText(/Mot de passe/), 'un-long-mot-de-passe');
+    await userEvent.click(screen.getByRole('checkbox'));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Créer mon espace' }).at(-1));
+
+    expect(screen.getByRole('heading', { name: 'Vérifie ta boîte mail' })).toBeInTheDocument();
+    expect(screen.getByText('nouvelle@example.com')).toBeInTheDocument();
+    expect(screen.getByText(/spams/)).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText(/Tape ici le code/), '123 456');
+    await userEvent.click(screen.getByRole('button', { name: 'Valider' }));
+    expect(client.auth.verifyOtp).toHaveBeenCalledWith({ email: 'nouvelle@example.com', token: '123456', type: 'email' });
+    expect(window.location.hash).toBe('#/');
+  });
+
+  it('sends the email again, then waits a minute before allowing it again', async () => {
+    const client = fauxSupabase();
+    sessionStorage.setItem('kwg-boite-mail', JSON.stringify({ email: 'a@example.com', type: 'email' }));
+    demarrerSynchro(client);
+    render(<Profil />);
+    await userEvent.click(screen.getByRole('button', { name: "Renvoyer l'e-mail" }));
+    expect(client.auth.resend).toHaveBeenCalledWith(expect.objectContaining({ type: 'signup', email: 'a@example.com' }));
+    expect(screen.getByRole('button', { name: /Renvoyer l'e-mail \(dans 60 s\)/ })).toBeDisabled();
+  });
+
+  it('opens the account from the email link, on any device', async () => {
+    const client = fauxSupabase();
+    window.history.replaceState(null, '', '/?token_hash=abc&type=email');
+    await act(async () => { demarrerSynchro(client); });
+    expect(client.auth.verifyOtp).toHaveBeenCalledWith({ token_hash: 'abc', type: 'email' });
+    expect(window.location.search).toBe(''); // a one-time token does not stay in the address
+    expect(window.location.hash).toBe('#/');
+    expect(lireCompte().avis).toBe('active');
+  });
+
+  it('explains an expired link', async () => {
+    const client = fauxSupabase();
+    client.auth.verifyOtp.mockResolvedValue({ error: { message: 'Token has expired or is invalid' } });
+    window.history.replaceState(null, '', '/?token_hash=vieux&type=email');
+    await act(async () => { demarrerSynchro(client); });
+    render(<Profil />);
+    expect(screen.getByRole('alert')).toHaveTextContent("Ce lien n'est plus valable");
+  });
+
+  it('asks for a new password after the reset link', async () => {
+    const client = fauxSupabase();
+    window.history.replaceState(null, '', '/?token_hash=xyz&type=recovery');
+    await act(async () => { demarrerSynchro(client); });
+    await act(async () => client.auth.emettre('SIGNED_IN', SESSION));
+    render(<Profil />);
+    await userEvent.type(screen.getByLabelText(/Nouveau mot de passe/), 'nouveau-mot-de-passe');
+    await userEvent.click(screen.getByRole('button', { name: 'Afficher' }));
+    expect(screen.getByLabelText(/Nouveau mot de passe/)).toHaveAttribute('type', 'text');
+    await userEvent.click(screen.getByRole('button', { name: 'Changer mon mot de passe' }));
+    expect(client.auth.updateUser).toHaveBeenCalledWith({ password: 'nouveau-mot-de-passe' });
+    expect(window.location.hash).toBe('#/');
   });
 });
