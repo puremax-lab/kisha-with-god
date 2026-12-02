@@ -31,8 +31,8 @@ export default function Confidentialite() {
 
       <h2>Où elles sont</h2>
       <p>
-        Chez Supabase, dans l'Union européenne (Francfort). Sans compte, tout reste uniquement dans le navigateur de ton
-        téléphone. Le site n'utilise ni cookies publicitaires ni outils de mesure d'audience.
+        Chez Supabase, dans l'Union européenne (Francfort). Sans compte, tu peux lire le programme, et rien de
+        personnel n'est gardé. Le site n'utilise ni cookies publicitaires ni outils de mesure d'audience.
       </p>
 
       <h2>Combien de temps</h2>
