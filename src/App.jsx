@@ -15,6 +15,7 @@ import Programme from './pages/Programme.jsx';
 import { bilanCommence, useCarnet } from './lib/carnet.js';
 import { useAcces } from './lib/acces.js';
 import { useRoute } from './lib/route.js';
+import { jourDuProgramme } from './lib/dates.js';
 
 // Only Kisha uses the admin space: participants never download it.
 const Admin = lazy(() => import('./pages/Admin.jsx'));
@@ -36,7 +37,7 @@ function choisirPage(route, carnet, acces) {
   switch (section) {
     case 'accueil':
       return ['accueil', <Accueil faits={carnet.faits.length} departFait={bilanCommence(carnet, 'initial')}
-        invite={acces === 'invite'} />];
+        invite={acces === 'invite'} rappel={acces === 'ecrire' && !carnet.faits.includes(jourDuProgramme())} />];
     case 'programme':
       return ['programme', <Programme />];
     case 'jour': {

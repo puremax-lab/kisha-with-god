@@ -60,7 +60,7 @@ Phone (React)                         Supabase
 
 ## Quality
 
-- **72 automated tests** (Vitest and Testing Library): day sheets, visitor and member access, sync rules, email confirmation, admin publishing, reviews, habits and dates.
+- **79 automated tests** (Vitest and Testing Library): day sheets, visitor and member access, sync rules, email confirmation, admin publishing, reviews, habits, encouragement pop-ups and dates.
 - **oxlint** on every push.
 - **GitHub Actions** lints, tests and builds on every push and pull request, then deploys `main` to GitHub Pages.
 - **Mobile:** every page checked for horizontal overflow from 320 to 430 px wide, as a visitor and signed in.

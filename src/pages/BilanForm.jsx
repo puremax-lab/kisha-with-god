@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { BILANS, OBJECTIFS, questionsDuBilan } from '../data/bilans.js';
 import { JOURS_PROGRAMME } from '../data/programme.js';
 import { dateLongue } from '../lib/dates.js';
-import { ecrireBilan, useCarnet } from '../lib/carnet.js';
+import { bilanCommence, ecrireBilan, useCarnet } from '../lib/carnet.js';
+import { messageDuBilan } from '../data/encouragements.js';
+import { feliciterUneFois } from '../lib/felicitation.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
 import { typo } from '../lib/typo.js';
 
@@ -71,7 +73,8 @@ export default function BilanForm({ id }) {
         <Question key={q.id} id={`b-${id}-${q.id}`} label={q.texte} valeur={reponses[q.id]} onChange={(v) => ecrire(q.id, v)} />
       ))}
 
-      <a href="#/bilan" className="bouton-principal centre-contenu espace-haut">Enregistrer et revenir au bilan</a>
+      <a href="#/bilan" className="bouton-principal centre-contenu espace-haut"
+        onClick={() => { if (bilanCommence(carnet, id)) feliciterUneFois(`bilan:${id}`, messageDuBilan(id)); }}>Enregistrer et revenir au bilan</a>
     </article>
   );
 }

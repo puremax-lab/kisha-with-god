@@ -1,4 +1,8 @@
+import { useEffect } from 'react';
+import Felicitation from './Felicitation.jsx';
 import Icone from './Icone.jsx';
+import { BIENVENUE } from '../data/encouragements.js';
+import { feliciter } from '../lib/felicitation.js';
 import logo from '../assets/logo.webp';
 import { GUIDE_PDF, INSTAGRAM_URL } from '../config.js';
 import { effacerAvis, useCompte } from '../lib/sync.js';
@@ -15,6 +19,15 @@ const ONGLETS = [
 export default function Cadre({ route, children }) {
   const { avis, session, disponible, pret } = useCompte();
   const visiteur = disponible && pret && !session;
+
+  // Account just activated from the email link: welcome pop-up.
+  useEffect(() => {
+    if (avis === 'active') {
+      feliciter(BIENVENUE);
+      effacerAvis();
+    }
+  }, [avis]);
+
   return (
     <div className="cadre">
       <header className="entete">
@@ -30,14 +43,9 @@ export default function Cadre({ route, children }) {
       </header>
 
       <main className="contenu">
-        {avis === 'active' && (
-          <div className="carte carte-avis succes" role="status">
-            <p>Ton espace est activé. Bienvenue&nbsp;!</p>
-            <button type="button" className="lien-discret" onClick={effacerAvis}>Fermer</button>
-          </div>
-        )}
         {children}
       </main>
+      <Felicitation />
 
       <footer className="pied">
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">

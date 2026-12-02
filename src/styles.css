@@ -401,7 +401,6 @@ body.sans-defilement { overflow: hidden; }
 .actions-boite .lien:disabled { opacity: 0.55; cursor: default; text-decoration: none; }
 .carte-avis { background: var(--sable); }
 .carte-avis p { margin: 0; }
-.carte-avis.succes { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .actions-boite .lien { margin-top: 0; }
 
 /* ---- Visitors without a space ---- */
@@ -472,3 +471,21 @@ body.sans-defilement { overflow: hidden; }
   .marque-nom { font-size: 18px; }
   .bouton-rond.visiteur { padding: 0 12px 0 10px; }
 }
+
+/* ---- Encouragement pop-up ---- */
+.felicitation { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 24px 20px; }
+.felicitation-coche {
+  display: flex; align-items: center; justify-content: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--sable); color: var(--caramel-fonce);
+}
+.fenetre .felicitation-surtitre { margin-top: 16px; font: 700 11px var(--texte); letter-spacing: 0.14em; text-transform: uppercase; color: var(--caramel-fonce); }
+.felicitation-titre { margin: 8px 0 0; font: 600 30px/1.1 var(--titre); color: var(--espresso); }
+.fenetre .felicitation-texte { margin-top: 12px; color: var(--brun-doux); }
+.fenetre .felicitation-reference { margin-top: 10px; font: italic 500 16px var(--nom); color: var(--caramel-fonce); }
+.felicitation-progression { align-self: stretch; margin-top: 18px; }
+.felicitation-barre { height: 6px; border-radius: 3px; background: var(--sable); overflow: hidden; }
+.felicitation-barre span { display: block; height: 100%; border-radius: 3px; background: var(--caramel); }
+.fenetre .felicitation-progression p { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--brun-doux); }
+.felicitation .bouton-principal { align-self: stretch; margin-top: 20px; }
+.felicitation .lien-discret { margin-top: 8px; }
+.fenetre .felicitation-signature { margin-top: 14px; font: 500 12px var(--texte); color: var(--brun-doux); opacity: 0.8; }

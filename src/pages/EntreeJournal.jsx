@@ -3,6 +3,8 @@ import { CATEGORIES, PISTES } from './Journal.jsx';
 import { dateISO } from '../lib/dates.js';
 import { enregistrerEntree, nouvelId, supprimerEntree, useCarnet } from '../lib/carnet.js';
 import EtatSauvegarde from '../components/EtatSauvegarde.jsx';
+import { messageDuJournal } from '../data/encouragements.js';
+import { feliciter } from '../lib/felicitation.js';
 
 /** Write a new journal page, or edit one (id given). Saved as it is typed. */
 export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
@@ -13,6 +15,7 @@ export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
     id: nouvelId(), date: dateISO(aujourdhui), titre: question || '', texte: '', categorie: '',
   });
   const [modifie, setModifie] = useState(false);
+  const [nouvelle] = useState(!existante);
 
   if (id && !existante && !modifie) {
     return (
@@ -30,6 +33,11 @@ export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
     setModifie(true);
     // A new page is kept only once something has been written.
     if (existante || suivante.titre.trim() || suivante.texte.trim()) enregistrerEntree(suivante);
+  };
+
+  // A new page that holds something: a word of encouragement.
+  const finir = () => {
+    if (nouvelle && (entree.titre.trim() || entree.texte.trim())) feliciter(messageDuJournal(carnet.journal.length));
   };
 
   const supprimer = () => {
@@ -73,7 +81,7 @@ export default function EntreeJournal({ id, piste, aujourdhui = new Date() }) {
       </div>
 
       <div className="actions">
-        <a href="#/journal" className="bouton-principal centre-contenu">Enregistrer et revenir au journal</a>
+        <a href="#/journal" className="bouton-principal centre-contenu" onClick={finir}>Enregistrer et revenir au journal</a>
         {existante && <button type="button" className="lien lien-danger" onClick={supprimer}>Supprimer cette page</button>}
       </div>
     </article>

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { exporterCarnet, useCarnet } from '../lib/carnet.js';
 import { useAdmin } from '../lib/admin.js';
 import { retourSur } from '../lib/acces.js';
+import { BIENVENUE } from '../data/encouragements.js';
+import { feliciter } from '../lib/felicitation.js';
 import {
   changerMotDePasse, creerCompte, demanderNouveauMotDePasse, effacerAvis, renvoyerEmail, seConnecter,
   seDeconnecter, supprimerCompte, synchroniser, useCompte, verifierCode,
@@ -125,7 +127,10 @@ function FenetreCode({ boite, retour }) {
       await verifierCode(boite.email, code, boite.type);
       garderBoite(null);
       // A new account goes back where it came from; a password reset continues on this page.
-      if (inscription) window.location.hash = `#/${retourSur(boite.retour)}`;
+      if (inscription) {
+        window.location.hash = `#/${retourSur(boite.retour)}`;
+        feliciter(BIENVENUE);
+      }
     } catch (err) {
       setMessage({ ok: false, texte: traduire(err) });
     } finally {

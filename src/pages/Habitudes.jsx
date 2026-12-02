@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PROGRAMME } from '../data/programme.js';
 import { ajouterJours, dateISO, dateLongue, depuisISO } from '../lib/dates.js';
 import { ajouterHabitude, basculerCoche, ecrireMot, modifierHabitude, useCarnet } from '../lib/carnet.js';
+import { HABITUDES_DU_JOUR } from '../data/encouragements.js';
+import { feliciterUneFois } from '../lib/felicitation.js';
 
 const INITIALES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
@@ -73,6 +75,12 @@ export default function Habitudes({ aujourdhui = new Date() }) {
   const cochees = carnet.coches[iso] || [];
   const actives = carnet.habitudes.filter((h) => h.actif && h.nom.trim());
   const mot = carnet.mots[iso] || {};
+  // Every active habit ticked for today: a word of encouragement, once a day.
+  const cocher = (id) => {
+    basculerCoche(iso, id);
+    const toutes = !cochees.includes(id) && actives.every((h) => h.id === id || cochees.includes(h.id));
+    if (toutes) feliciterUneFois(`habitudes:${iso}`, HABITUDES_DU_JOUR);
+  };
   const semaine = Array.from({ length: 7 }, (_, i) => ajouterJours(lundi(aujourdhui), i));
 
   return (
@@ -87,7 +95,7 @@ export default function Habitudes({ aujourdhui = new Date() }) {
           return (
             <li key={h.id}>
               <label className={fait ? 'habitude ok' : 'habitude'}>
-                <input type="checkbox" checked={fait} onChange={() => basculerCoche(iso, h.id)} />
+                <input type="checkbox" checked={fait} onChange={() => cocher(h.id)} />
                 {h.nom}
               </label>
             </li>

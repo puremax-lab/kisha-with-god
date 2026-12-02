@@ -8,6 +8,8 @@ import InvitationCompte from '../components/InvitationCompte.jsx';
 import { useAcces } from '../lib/acces.js';
 import { JEUNE, PROGRAMME } from '../data/programme.js';
 import { typo } from '../lib/typo.js';
+import { messageDuJour } from '../data/encouragements.js';
+import { feliciter } from '../lib/felicitation.js';
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -56,6 +58,10 @@ export default function Jour({ numero, apercu = null }) {
     if (apercu) return;
     ecrireReponse(numero, cle, valeur);
     setModifie(true);
+  };
+  const terminer = () => {
+    basculerFait(numero);
+    if (!termine) feliciter(messageDuJour(numero, carnet.faits.length + 1));
   };
   const comprendre = jour.questions.filter((q) => q.etape === 'comprendre');
   const examiner = jour.questions.filter((q) => q.etape === 'examiner');
@@ -132,7 +138,7 @@ export default function Jour({ numero, apercu = null }) {
           <a href={`#/profil?inscription=1&retour=jour/${numero}`} className="bouton-principal">Créer mon espace pour écrire</a>
         ) : (
           <button type="button" className={termine ? 'bouton-principal termine' : 'bouton-principal'}
-            aria-pressed={termine} onClick={() => basculerFait(numero)}>
+            aria-pressed={termine} onClick={terminer}>
             {termine ? 'Journée terminée ✓' : 'Terminer ma journée'}
           </button>
         )}

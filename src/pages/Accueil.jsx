@@ -5,7 +5,10 @@ import GuideRapide from '../components/GuideRapide.jsx';
 import InvitationCompte from '../components/InvitationCompte.jsx';
 import { PROGRAMME } from '../data/programme.js';
 import { useJours } from '../lib/contenu.js';
-import { dateLongue, jourDuProgramme } from '../lib/dates.js';
+import { dateISO, dateLongue, jourDuProgramme } from '../lib/dates.js';
+import { useEffect } from 'react';
+import { rappelDuJour } from '../data/encouragements.js';
+import { feliciter } from '../lib/felicitation.js';
 
 const PERIMETRE = 2 * Math.PI * 24;
 
@@ -24,8 +27,27 @@ function Anneau({ faits }) {
   );
 }
 
-export default function Accueil({ faits = 0, departFait = true, invite = false, aujourdhui = new Date() }) {
+const CLE_RAPPEL = 'kwg-rappel';
+
+/** During the programme, once a day: today's day is not finished yet. */
+function useRappel(actif, aujourdhui, numero) {
+  useEffect(() => {
+    const iso = dateISO(aujourdhui);
+    const pendant = aujourdhui.getFullYear() === PROGRAMME.year && aujourdhui.getMonth() === PROGRAMME.month;
+    if (!actif || !pendant) return;
+    try {
+      if (localStorage.getItem(CLE_RAPPEL) === iso) return;
+      localStorage.setItem(CLE_RAPPEL, iso);
+    } catch {
+      return; // without storage it would come back on every visit
+    }
+    feliciter(rappelDuJour(numero), { siLibre: true });
+  }, [actif, aujourdhui, numero]);
+}
+
+export default function Accueil({ faits = 0, departFait = true, invite = false, rappel = false, aujourdhui = new Date() }) {
   const jour = useJours()[jourDuProgramme(aujourdhui) - 1];
+  useRappel(rappel, aujourdhui, jour.numero);
   return (
     <>
       <section className="accueil-haut">
