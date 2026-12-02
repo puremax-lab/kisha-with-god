@@ -1,6 +1,8 @@
 <!doctype html>
-<!-- Participant guide. Edit this file, then rebuild public/guide-kisha-with-god.pdf
-     by printing it to PDF (A4, no margins, background graphics on). -->
+<!-- Participant guide (simplified, with captures of the real screens).
+     Edit this file, then rebuild public/guide-kisha-with-god.pdf by printing it
+     to PDF (A4, no margins, background graphics on). Captures (JPEG, the PDF printer stalls on WebP)
+     are in guide/captures/. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,100 +11,148 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #FAF8E9; color: #38271E; font: 400 11pt/1.55 'DM Sans', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; min-height: 297mm; padding: 20mm 20mm 16mm; page-break-after: always; position: relative; }
+  body { margin: 0; background: #FAF8E9; color: #38271E; font: 400 11pt/1.5 'DM Sans', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 18mm 14mm; page-break-after: always; position: relative; overflow: hidden; }
   .page:last-child { page-break-after: auto; }
   .marque { display: flex; align-items: center; gap: 10px; font: italic 600 15pt 'Cormorant Garamond', serif; }
-  .marque img { width: 38px; height: 38px; border-radius: 50%; }
-  .surtitre { margin: 14mm 0 0; font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7A4E2D; }
-  h1 { margin: 4px 0 0; font: 500 30pt/1.05 'Cormorant Garamond', serif; }
-  h1 .concept { display: block; font: italic 600 22pt 'EB Garamond', serif; color: #7A4E2D; }
-  .intro { display: grid; grid-template-columns: 1fr 42mm; gap: 8mm; align-items: end; }
-  .intro img { width: 42mm; }
-  .chapeau { margin: 8mm 0 0; font: italic 500 14pt/1.35 'Cormorant Garamond', serif; }
-  h2 { margin: 9mm 0 0; font: 600 17pt/1.15 'Cormorant Garamond', serif; }
-  h2 .num { display: inline-block; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #F1E4CF; font: 700 10pt/26px 'DM Sans', sans-serif; text-align: center; vertical-align: 3px; color: #7A4E2D; }
+  .marque img { width: 36px; height: 36px; border-radius: 50%; }
+  .surtitre { margin: 9mm 0 0; font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7A4E2D; }
+  h1 { margin: 3px 0 0; font: 500 28pt/1.05 'Cormorant Garamond', serif; }
+  h1 .concept { display: block; font: italic 600 20pt 'EB Garamond', serif; color: #7A4E2D; }
+  .chapeau { margin: 4mm 0 0; font-size: 11.5pt; }
+  h2 { display: flex; align-items: center; gap: 10px; margin: 8mm 0 0; font: 600 18pt/1.15 'Cormorant Garamond', serif; }
+  h2 .num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #38271E; color: #FAF8E9; font: 700 10.5pt/28px 'DM Sans', sans-serif; text-align: center; }
   p { margin: 2mm 0 0; }
-  ul, ol { margin: 2mm 0 0; padding-left: 18px; }
-  li + li { margin-top: 1.2mm; }
-  .encart { margin-top: 7mm; padding: 5mm 6mm; border-radius: 14px; background: #F1E4CF; }
-  .encart h2 { margin-top: 0; }
-  .colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  ol { margin: 2mm 0 0; padding-left: 18px; }
+  li + li { margin-top: 1.5mm; }
   b { font-weight: 700; }
-  .pied { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #6B5647; }
+  .capture { display: block; width: 100%; border: 1px solid #E5C8A1; border-radius: 12px; }
+  .legende { margin-top: 2mm; font-size: 9.5pt; color: #6B5647; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 5mm; align-items: start; }
+  .trois { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 5mm; align-items: start; }
+  .trois .capture { height: 92mm; object-fit: cover; object-position: top; }
+  .petites .capture { width: 58mm; }
+  .carte { padding: 5mm 6mm; border-radius: 14px; background: #F1E4CF; }
+  .carte h3 { margin: 0; font-size: 11pt; }
+  .carte ol { padding-left: 16px; }
+  .icone-app { display: flex; align-items: center; gap: 4mm; margin-top: 2mm; }
+  .icone-app img { width: 15mm; height: 15mm; border-radius: 3.5mm; }
+  .partager { width: 14px; height: 14px; vertical-align: -2px; }
+  .jour { display: grid; grid-template-columns: 62mm 1fr; gap: 9mm; margin-top: 5mm; align-items: start; }
+  .note { margin-top: 5mm; padding: 4mm 5mm; border-radius: 12px; border: 1px solid #E5C8A1; font-size: 10pt; }
+  .pied { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #6B5647; }
 </style>
 </head>
 <body>
 
 <section class="page">
   <div class="marque"><img src="../src/assets/logo.png" alt="">Kisha with God</div>
-  <div class="intro">
-    <div>
-      <p class="surtitre">Guide · décembre 2026</p>
-      <h1><span class="concept">Α to Ω</span>31 days of transformation with God</h1>
-      <p class="chapeau">«&nbsp;Et si on n'attendait pas 2027 pour grandir dans notre relation avec Dieu&nbsp;?&nbsp;»</p>
-    </div>
-    <img src="../src/assets/lectrice.png" alt="">
-  </div>
-
-  <p style="margin-top:8mm">Pendant 31 jours, l'application te propose chaque jour un passage de la Bible, quelques questions et une action simple. Tu avances à ton rythme : tous les jours restent ouverts, tu peux commencer ou rattraper quand tu veux, et rien n'est obligatoire.</p>
+  <p class="surtitre">Guide · décembre 2026</p>
+  <h1><span class="concept">Α to Ω</span>31 days of transformation with God</h1>
+  <p class="chapeau">Chaque jour : un passage de la Bible, quelques questions et une action simple. C'est gratuit, tu avances à ton rythme et rien n'est obligatoire.</p>
 
   <h2><span class="num">1</span>Crée ton espace</h2>
-  <p>Sans espace, tu peux lire tout le programme. Pour écrire tes réponses, il te faut ton espace : c'est gratuit et ça prend une minute.</p>
-  <ol>
-    <li>Touche l'icône du profil, en haut à droite, puis <b>Créer mon espace</b>.</li>
-    <li>Choisis ton adresse e-mail et un mot de passe (8 caractères minimum).</li>
-    <li>Tu reçois un e-mail : appuie sur son bouton, ou tape son code dans la fenêtre ouverte sur le site.</li>
-  </ol>
-  <p>Ensuite, tu retrouves tout ce que tu écris sur ton téléphone comme sur ton ordinateur.</p>
+  <p>Sans espace, tu peux tout lire. Pour écrire tes réponses, crée ton espace : une minute suffit.</p>
+  <div class="deux petites">
+    <div>
+      <img class="capture" src="captures/espace.jpg" alt="">
+      <p class="legende">Touche <b>Se connecter</b> en haut, puis <b>Créer mon espace</b>. Choisis ton e-mail et un mot de passe.</p>
+    </div>
+    <div>
+      <img class="capture" src="captures/code.jpg" alt="">
+      <p class="legende">Tape le <b>code reçu par e-mail</b> (ou touche le bouton de l'e-mail). Ton espace est prêt.</p>
+    </div>
+  </div>
 
-  <h2><span class="num">2</span>Chaque jour, ta fiche</h2>
-  <p>Depuis l'<b>Accueil</b> ou le <b>Programme</b>, ouvre le jour. La fiche suit cinq étapes :</p>
-  <ol>
-    <li><b>Lire</b> le passage du jour, puis cocher « J'ai lu le passage ».</li>
-    <li><b>Comprendre</b> : ce que tu retiens du texte.</li>
-    <li><b>M'examiner</b> : ce que le texte dit de ta vie aujourd'hui.</li>
-    <li><b>Agir</b> : une action concrète pour la journée.</li>
-    <li><b>Prier</b>, puis faire le point le soir.</li>
-  </ol>
-  <p>Tes réponses s'enregistrent toutes seules pendant que tu écris. Quand tu as fini, touche <b>Terminer ma journée</b> : ton parcours avance sur l'accueil.</p>
+  <h2><span class="num">2</span>Mets l'app sur ton écran d'accueil</h2>
+  <div class="icone-app"><img src="../public/icons/icon-192.png" alt="">Tu l'ouvres ensuite d'un geste, comme une vraie application : l'icône « Kisha with God » apparaît à côté de tes autres applications.</div>
+  <div class="deux" style="margin-top:3mm">
+    <div class="carte">
+      <h3>iPhone (Safari)</h3>
+      <ol>
+        <li>Touche <b>Partager</b>
+          <svg class="partager" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>
+          en bas de l'écran.</li>
+        <li>Choisis <b>Sur l'écran d'accueil</b>.</li>
+        <li>Touche <b>Ajouter</b>.</li>
+      </ol>
+    </div>
+    <div class="carte">
+      <h3>Android (Chrome)</h3>
+      <ol>
+        <li>Touche le bouton <b>Ajouter à mon écran d'accueil</b> sur l'accueil du site,</li>
+        <li>ou ouvre le menu <b>⋮</b> en haut à droite,</li>
+        <li>puis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer l'application</b>.</li>
+      </ol>
+    </div>
+  </div>
 
-  <div class="pied"><span>Kisha with God</span><span>1 / 2</span></div>
+  <div class="pied"><span>Kisha with God</span><span>1 / 3</span></div>
 </section>
 
 <section class="page">
   <div class="marque"><img src="../src/assets/logo.png" alt="">Kisha with God</div>
 
-  <h2 style="margin-top:12mm"><span class="num">3</span>Ton journal</h2>
-  <p>Un carnet de prière rien qu'à toi. Écris une prière, une gratitude ou une réflexion, ou pars d'une des idées proposées. Tes fiches du jour s'y retrouvent aussi. Tu peux filtrer par type et chercher par mot-clé.</p>
+  <h2 style="margin-top:10mm"><span class="num">3</span>Chaque jour, ta fiche</h2>
+  <div class="jour">
+    <img class="capture" src="captures/fiche.jpg" alt="">
+    <div>
+      <img class="capture" src="captures/jour.jpg" alt="">
+      <p class="legende">Sur l'<b>Accueil</b>, touche le jour d'aujourd'hui. Tous les jours restent ouverts dans le <b>Programme</b> : tu peux rattraper quand tu veux.</p>
 
-  <h2><span class="num">4</span>Tes habitudes</h2>
-  <p>Chaque jour, coche tes petites habitudes avec Dieu : prier, lire la Bible, découvrir un mot biblique, écrire dans ton journal. Tu peux les renommer, les mettre en pause ou ajouter les tiennes, et voir ta semaine ou ton mois.</p>
+      <p style="margin-top:6mm"><b>La fiche suit cinq étapes :</b></p>
+      <ol>
+        <li><b>Lire</b> le passage (Bible Segond 21).</li>
+        <li><b>Comprendre</b> le texte.</li>
+        <li><b>M'examiner</b> : ce qu'il dit de ma vie.</li>
+        <li><b>Mettre en pratique</b> une action simple.</li>
+        <li><b>Prier et écrire</b>.</li>
+      </ol>
+      <p>Écris ce que tu veux : <b>tout s'enregistre tout seul</b>.</p>
 
-  <h2><span class="num">5</span>Tes bilans</h2>
-  <ul>
-    <li><b>Le bilan de départ</b>, pour savoir d'où tu pars.</li>
-    <li><b>Un bilan chaque semaine</b>, les 6, 13, 20 et 27 décembre.</li>
-    <li><b>Le bilan final</b>, le 31 décembre : tu relis ce que tu écrivais le 1er décembre et tu vois le chemin parcouru.</li>
-  </ul>
-
-  <div class="colonnes">
-    <div class="encart">
-      <h2>Ta vie privée</h2>
-      <p>Personne d'autre que toi ne peut lire ce que tu écris dans l'application. Depuis ton profil, tu peux télécharger toutes tes données ou supprimer ton espace à tout moment.</p>
-    </div>
-    <div class="encart">
-      <h2>Comme une application</h2>
-      <p><b>iPhone</b> : dans Safari, touche Partager puis « Sur l'écran d'accueil ».</p>
-      <p><b>Android</b> : dans Chrome, touche ⋮ puis « Ajouter à l'écran d'accueil ».</p>
+      <img class="capture" style="margin-top:6mm" src="captures/terminer.jpg" alt="">
+      <p class="legende">À la fin, touche <b>Terminer ma journée</b> : ton parcours avance sur l'accueil.</p>
     </div>
   </div>
 
-  <h2>Une question ?</h2>
-  <p>Écris à Kisha sur Instagram : <b>@kishawithgod</b>.</p>
-  <p>Mot de passe oublié ? Sur la page de connexion, touche « Mot de passe oublié ? » et suis l'e-mail reçu.</p>
+  <div class="note"><b>Un temps à part, facultatif</b>, les 4, 11, 18, 25 et 31 décembre : si tu le souhaites, mets une distraction de côté pour prier et méditer. Le jeûne alimentaire reste facultatif, uniquement si ta santé le permet.</div>
 
-  <div class="pied"><span>puremax-lab.github.io/kisha-with-god</span><span>2 / 2</span></div>
+  <div class="pied"><span>Kisha with God</span><span>2 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="marque"><img src="../src/assets/logo.png" alt="">Kisha with God</div>
+
+  <h2 style="margin-top:10mm"><span class="num">4</span>Le reste, quand tu veux</h2>
+  <p>En bas de l'écran, trois espaces rien qu'à toi.</p>
+  <div class="trois">
+    <div>
+      <img class="capture" src="captures/journal.jpg" alt="">
+      <p class="legende"><b>Journal</b> : une prière, une gratitude, une réflexion. Tes fiches du jour s'y retrouvent aussi.</p>
+    </div>
+    <div>
+      <img class="capture" src="captures/habitudes.jpg" alt="">
+      <p class="legende"><b>Habitudes</b> : coche chaque jour lire la Bible, prier, méditer… Ajoute les tiennes.</p>
+    </div>
+    <div>
+      <img class="capture" src="captures/bilan.jpg" alt="">
+      <p class="legende"><b>Bilan</b> : ton point de départ et tes trois objectifs, un bilan chaque dimanche, et le bilan final le 31.</p>
+    </div>
+  </div>
+
+  <div class="deux" style="margin-top:9mm">
+    <div class="carte">
+      <h3>Ta vie privée</h3>
+      <p>Personne d'autre que toi ne peut lire ce que tu écris. Depuis ton profil, tu peux télécharger tes données ou supprimer ton espace.</p>
+    </div>
+    <div class="carte">
+      <h3>Une question ?</h3>
+      <p>Écris à Kisha sur Instagram : <b>@kishawithgod</b>.</p>
+      <p>Mot de passe oublié ? Sur la page de connexion, touche « Mot de passe oublié ? ».</p>
+    </div>
+  </div>
+
+  <div class="pied"><span>puremax-lab.github.io/kisha-with-god</span><span>3 / 3</span></div>
 </section>
 
 </body>
